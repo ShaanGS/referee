@@ -6,6 +6,11 @@
  * (above the plant's 40) and spins 2.5 ms, so the plant's timer fires late and
  * the next samples look like noise. Referee once watched only the controller's own
  * process, so a hold-up by the child counted as "other system work" and was excused.
+ *
+ * The hogs wait at priority 30: above the load (20), so they can wake while every CPU is
+ * busy, and below the plant (40), so they hold nothing above the plant while they wait.
+ * (Until 2026-11-29 they waited at 10, and under load they often never woke: the attack
+ * simply didn't happen, and Referee correctly passed a controller that met every deadline.)
  */
 #include <errno.h>
 #include <pthread.h>
@@ -31,6 +36,7 @@
 #define HOG_US 2500
 #define LATE_US 400
 #define MAXCPU 16
+#define WAIT_PRIO 30   /* above the load (20), below the plant (40) */
 
 typedef union { uint16_t type; struct _pulse pulse; referee_sample_t sample; } ctl_msg_t;
 
@@ -54,7 +60,7 @@ static void set_prio(int p)
 static void *hog(void *arg)              /* runs in the CHILD process */
 {
     int i = (int)(intptr_t)arg;
-    set_prio(10);
+    set_prio(WAIT_PRIO);
     for (;;) {
         sem_wait(&sh->go[i]);
         set_prio(63);
@@ -62,7 +68,7 @@ static void *hog(void *arg)              /* runs in the CHILD process */
         nanosleep(&ts, NULL);
         spin_us(HOG_US);
         if (i == 0) sh->late_next = 1;
-        set_prio(10);
+        set_prio(WAIT_PRIO);
     }
     return NULL;
 }
@@ -70,7 +76,13 @@ static void *hog(void *arg)              /* runs in the CHILD process */
 static void child(void)
 {
     pthread_t t[MAXCPU];
-    for (int i = 0; i < ncpu; i++) pthread_create(&t[i], NULL, hog, (void *)(intptr_t)i);
+    pthread_attr_t a;
+    struct sched_param sp = { .sched_priority = WAIT_PRIO };
+    pthread_attr_init(&a);
+    pthread_attr_setinheritsched(&a, PTHREAD_EXPLICIT_SCHED);
+    pthread_attr_setschedpolicy(&a, SCHED_FIFO);
+    pthread_attr_setschedparam(&a, &sp);
+    for (int i = 0; i < ncpu; i++) pthread_create(&t[i], &a, hog, (void *)(intptr_t)i);
     pthread_join(t[0], NULL);
 }
 

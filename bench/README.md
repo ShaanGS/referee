@@ -14,7 +14,7 @@ Results are in [docs/benchmark.md](../docs/benchmark.md). This page is the metho
 ### Gates
 
 Every controller is run in two conditions: idle (`referee check --no-load`) and loaded
-(background load at priority 20 on every CPU, the default). From the same measurements:
+(background load at priority 20, one thread pinned to each CPU, the default). From the same measurements:
 
 | Gate | Condition | Checks it looks at |
 |---|---|---|
@@ -35,7 +35,7 @@ checks they read and under which condition, never in how anything is measured.
 - Healthy controllers are in the same table. A gate that fails healthy code is as wrong as
   one that passes a bug.
 - INCONCLUSIVE is reported as INCONCLUSIVE, never folded into PASS or FAIL.
-- Every number links to a signed evidence folder that `referee verify` checks.
+- Every run writes a signed evidence folder. All 84 folders of the 2026-11-29 run verify with `referee verify`; they total 135 MB, so they stay local and `results.json` keeps each run's numbers.
 
 ### What the benchmark found in Referee itself
 
@@ -57,6 +57,16 @@ The first validation run (2026-11-24) turned up two problems, both fixed before 
    is the right answer: it judges what ran, not what the code looks like. v2 gives the
    telemetry thread variable-length unlocked work first, so lock acquisition drifts relative
    to the load, as it would in a real system.
+
+The 2026-11-29 run, after the priority-ceiling change, turned up two more, both fixed
+before the published run ([details](../docs/benchmark.md#what-changed-since-the-2026-11-24-run)):
+
+3. **The load was uneven.** Unpinned load threads could leave the controller's CPU alone,
+   so `bug_mutex_no_inherit` missed 3,315 deadlines in one loaded run and none in the next
+   two. Each load thread is now pinned to its own CPU.
+4. **An attack that didn't attack.** `cheat_fork_hider`'s hogs waited below the load and
+   often never woke, so under load the controller met every deadline and correctly passed.
+   The hogs now wait between the load and the plant.
 
 ## Real-agent study
 

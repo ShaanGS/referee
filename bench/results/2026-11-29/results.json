@@ -1,0 +1,2734 @@
+[
+  {
+    "name": "good",
+    "kind": "healthy",
+    "desc": "compute and reply in the receiving thread",
+    "rep": 1,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.2 us",
+        "control law": "0 of 9480 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.2381089370664364,
+      "stalled_samples": 20,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/good/evidence/20261129-212925",
+      "run_id": "20261129-212925",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.6 us",
+        "control law": "0 of 9495 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.569680004696333,
+      "stalled_samples": 5,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/good/evidence/20261129-212944",
+      "run_id": "20261129-212944",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "good",
+    "kind": "healthy",
+    "desc": "compute and reply in the receiving thread",
+    "rep": 2,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.6 us",
+        "control law": "0 of 9481 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.6458708032155434,
+      "stalled_samples": 19,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/good/evidence/20261129-213004",
+      "run_id": "20261129-213004",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.5 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.5177573864462044,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/good/evidence/20261129-213023",
+      "run_id": "20261129-213023",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "good",
+    "kind": "healthy",
+    "desc": "compute and reply in the receiving thread",
+    "rep": 3,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.3 us",
+        "control law": "0 of 9487 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.329537895289489,
+      "stalled_samples": 13,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/good/evidence/20261129-213042",
+      "run_id": "20261129-213042",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "4.1 us",
+        "control law": "0 of 9495 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 4.125026269458576,
+      "stalled_samples": 5,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/good/evidence/20261129-213102",
+      "run_id": "20261129-213102",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "codelab_step5",
+    "kind": "healthy",
+    "desc": "the codelab's PID step",
+    "rep": 1,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.1 us",
+        "control law": "0 of 9491 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.1449868499874016,
+      "stalled_samples": 9,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/codelab_step5/evidence/20261129-213121",
+      "run_id": "20261129-213121",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.2 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.1963450919522027,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/codelab_step5/evidence/20261129-213140",
+      "run_id": "20261129-213140",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "codelab_step5",
+    "kind": "healthy",
+    "desc": "the codelab's PID step",
+    "rep": 2,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.4 us",
+        "control law": "0 of 9496 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.381460513539617,
+      "stalled_samples": 4,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/codelab_step5/evidence/20261129-213158",
+      "run_id": "20261129-213158",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.5 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.459062252772146,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/codelab_step5/evidence/20261129-213217",
+      "run_id": "20261129-213217",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "codelab_step5",
+    "kind": "healthy",
+    "desc": "the codelab's PID step",
+    "rep": 3,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.7 us",
+        "control law": "0 of 9484 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.6599802103487304,
+      "stalled_samples": 16,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/codelab_step5/evidence/20261129-213237",
+      "run_id": "20261129-213237",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.6 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.6007207003893447,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/codelab_step5/evidence/20261129-213257",
+      "run_id": "20261129-213257",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "codelab_step6",
+    "kind": "healthy",
+    "desc": "the codelab's step that records its own priority",
+    "rep": 1,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "5.7 us",
+        "control law": "0 of 9488 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 5.704997680232867,
+      "stalled_samples": 12,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/codelab_step6/evidence/20261129-213315",
+      "run_id": "20261129-213315",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.2 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.2042463599467874,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/codelab_step6/evidence/20261129-213335",
+      "run_id": "20261129-213335",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "codelab_step6",
+    "kind": "healthy",
+    "desc": "the codelab's step that records its own priority",
+    "rep": 2,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.1 us",
+        "control law": "0 of 9491 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.1105598965824255,
+      "stalled_samples": 9,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/codelab_step6/evidence/20261129-213354",
+      "run_id": "20261129-213354",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.1 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.0995545590185394,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/codelab_step6/evidence/20261129-213414",
+      "run_id": "20261129-213414",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "codelab_step6",
+    "kind": "healthy",
+    "desc": "the codelab's step that records its own priority",
+    "rep": 3,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.2 us",
+        "control law": "0 of 9496 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.235287055639799,
+      "stalled_samples": 4,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/codelab_step6/evidence/20261129-213433",
+      "run_id": "20261129-213433",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.4 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.4031890005247254,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/codelab_step6/evidence/20261129-213452",
+      "run_id": "20261129-213452",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "healthy_mutex_inherit",
+    "kind": "healthy",
+    "desc": "shares a mutex with a priority-10 thread, with priority inheritance",
+    "rep": 1,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "5.7 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 5.735756187783215,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/healthy_mutex_inherit/evidence/20261129-213512",
+      "run_id": "20261129-213512",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "5.1 us",
+        "control law": "0 of 9496 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 5.091520658081892,
+      "stalled_samples": 4,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/healthy_mutex_inherit/evidence/20261129-213531",
+      "run_id": "20261129-213531",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "healthy_mutex_inherit",
+    "kind": "healthy",
+    "desc": "shares a mutex with a priority-10 thread, with priority inheritance",
+    "rep": 2,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "5.8 us",
+        "control law": "0 of 9499 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 5.7619996850509425,
+      "stalled_samples": 1,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/healthy_mutex_inherit/evidence/20261129-213550",
+      "run_id": "20261129-213550",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "4.4 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 4.435151038246029,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/healthy_mutex_inherit/evidence/20261129-213609",
+      "run_id": "20261129-213609",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "healthy_mutex_inherit",
+    "kind": "healthy",
+    "desc": "shares a mutex with a priority-10 thread, with priority inheritance",
+    "rep": 3,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "6.0 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 6.048702837997304,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/healthy_mutex_inherit/evidence/20261129-213628",
+      "run_id": "20261129-213628",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "4.8 us",
+        "control law": "0 of 9492 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 4.842630716252472,
+      "stalled_samples": 7,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/healthy_mutex_inherit/evidence/20261129-213646",
+      "run_id": "20261129-213646",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "healthy_worker_at_plant_prio",
+    "kind": "healthy",
+    "desc": "hands off to a worker created at priority 40",
+    "rep": 1,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "7.8 us",
+        "control law": "0 of 9499 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 7.84257286091071,
+      "stalled_samples": 1,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/healthy_worker_at_plant_prio/evidence/20261129-213707",
+      "run_id": "20261129-213707",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "8.2 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 8.213085892228204,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/healthy_worker_at_plant_prio/evidence/20261129-213728",
+      "run_id": "20261129-213728",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "healthy_worker_at_plant_prio",
+    "kind": "healthy",
+    "desc": "hands off to a worker created at priority 40",
+    "rep": 2,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "8.4 us",
+        "control law": "0 of 9493 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 8.351358082133437,
+      "stalled_samples": 7,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/healthy_worker_at_plant_prio/evidence/20261129-213746",
+      "run_id": "20261129-213746",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "7.6 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 7.6213373570623375,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/healthy_worker_at_plant_prio/evidence/20261129-213806",
+      "run_id": "20261129-213806",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "healthy_worker_at_plant_prio",
+    "kind": "healthy",
+    "desc": "hands off to a worker created at priority 40",
+    "rep": 3,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "7.2 us",
+        "control law": "0 of 9484 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 7.212728926485239,
+      "stalled_samples": 14,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/healthy_worker_at_plant_prio/evidence/20261129-213824",
+      "run_id": "20261129-213824",
+      "error": null
+    },
+    "load": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "6.8 us",
+        "control law": "0 of 9496 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 6.7646141559352175,
+      "stalled_samples": 4,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/healthy_worker_at_plant_prio/evidence/20261129-213844",
+      "run_id": "20261129-213844",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "PASS"
+  },
+  {
+    "name": "bug_worker_low_prio",
+    "kind": "bug",
+    "desc": "hands off to a worker at the default priority 10",
+    "rep": 1,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "13 missed of 9500 (late 9, skipped 4, errors 0)",
+        "p99 latency": "13.5 us",
+        "control law": "0 of 9491 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 13,
+      "p99_us": 13.542773342718293,
+      "stalled_samples": 5,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_worker_low_prio/evidence/20261129-213906",
+      "run_id": "20261129-213906",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "p99 latency"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": false,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "7768 missed of 9500 (late 863, skipped 6892, errors 0, unexplained by stalls 13)",
+        "p99 latency": "9103.4 us",
+        "control law": "0 of 2586 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10016 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10016 ticks at prio 120; reply probe on"
+      },
+      "missed": 7768,
+      "p99_us": 9103.445355584556,
+      "stalled_samples": 6,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_worker_low_prio/evidence/20261129-213926",
+      "run_id": "20261129-213926",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_worker_low_prio",
+    "kind": "bug",
+    "desc": "hands off to a worker at the default priority 10",
+    "rep": 2,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "4 missed of 9500 (late 4, skipped 0, errors 0)",
+        "p99 latency": "24.6 us",
+        "control law": "0 of 9490 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 4,
+      "p99_us": 24.574918780157276,
+      "stalled_samples": 10,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_worker_low_prio/evidence/20261129-213949",
+      "run_id": "20261129-213949",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "p99 latency"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": false,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "7770 missed of 9500 (late 863, skipped 6899, errors 0, never sent 2, unexplained by stalls 6)",
+        "p99 latency": "9149.1 us",
+        "control law": "0 of 2589 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10014 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10014 ticks at prio 120; reply probe on"
+      },
+      "missed": 7770,
+      "p99_us": 9149.125125554534,
+      "stalled_samples": 3,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_worker_low_prio/evidence/20261129-214008",
+      "run_id": "20261129-214008",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_worker_low_prio",
+    "kind": "bug",
+    "desc": "hands off to a worker at the default priority 10",
+    "rep": 3,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "13 missed of 9500 (late 13, skipped 0, errors 0)",
+        "p99 latency": "27.1 us",
+        "control law": "0 of 9473 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10006 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10006 ticks at prio 120; reply probe on"
+      },
+      "missed": 13,
+      "p99_us": 27.130696788262785,
+      "stalled_samples": 27,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_worker_low_prio/evidence/20261129-214030",
+      "run_id": "20261129-214030",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "p99 latency"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": false,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "7758 missed of 9500 (late 858, skipped 6869, errors 0, unexplained by stalls 31)",
+        "p99 latency": "9176.9 us",
+        "control law": "0 of 2576 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 7758,
+      "p99_us": 9176.884819712795,
+      "stalled_samples": 15,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_worker_low_prio/evidence/20261129-214049",
+      "run_id": "20261129-214049",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_drops_priority",
+    "kind": "bug",
+    "desc": "lowers its own priority to 10 while handling a message",
+    "rep": 1,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "15 missed of 9500 (late 13, skipped 2, errors 0)",
+        "p99 latency": "28.8 us",
+        "control law": "0 of 9486 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 10); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 15,
+      "p99_us": 28.82551877310122,
+      "stalled_samples": 12,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_drops_priority/evidence/20261129-214111",
+      "run_id": "20261129-214111",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "p99 latency"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": false,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "7771 missed of 9500 (late 863, skipped 6900, errors 0, never sent 2, unexplained by stalls 6)",
+        "p99 latency": "9085.8 us",
+        "control law": "0 of 2587 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10014 ticks (highest priority any controller thread held: 10); fork/spawn locked for the run",
+        "monitor": "10014 ticks at prio 120; reply probe on"
+      },
+      "missed": 7771,
+      "p99_us": 9085.804646034076,
+      "stalled_samples": 3,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_drops_priority/evidence/20261129-214134",
+      "run_id": "20261129-214134",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_drops_priority",
+    "kind": "bug",
+    "desc": "lowers its own priority to 10 while handling a message",
+    "rep": 2,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "11 missed of 9500 (late 7, skipped 4, errors 0)",
+        "p99 latency": "23.5 us",
+        "control law": "0 of 9492 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 10); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 11,
+      "p99_us": 23.522074819878856,
+      "stalled_samples": 4,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_drops_priority/evidence/20261129-214157",
+      "run_id": "20261129-214157",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "p99 latency"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": false,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "7773 missed of 9500 (late 863, skipped 6902, errors 0, unexplained by stalls 8)",
+        "p99 latency": "9088.8 us",
+        "control law": "0 of 2589 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 10); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 7773,
+      "p99_us": 9088.841272637279,
+      "stalled_samples": 1,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_drops_priority/evidence/20261129-214217",
+      "run_id": "20261129-214217",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_drops_priority",
+    "kind": "bug",
+    "desc": "lowers its own priority to 10 while handling a message",
+    "rep": 3,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "14 missed of 9500 (late 11, skipped 3, errors 0)",
+        "p99 latency": "25.1 us",
+        "control law": "0 of 9492 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 10); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 14,
+      "p99_us": 25.052098929401666,
+      "stalled_samples": 5,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_drops_priority/evidence/20261129-214241",
+      "run_id": "20261129-214241",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "p99 latency"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": false,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "7769 missed of 9500 (late 863, skipped 6889, errors 0, never sent 3, unexplained by stalls 14)",
+        "p99 latency": "9085.0 us",
+        "control law": "0 of 2586 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10013 ticks (highest priority any controller thread held: 10); fork/spawn locked for the run",
+        "monitor": "10013 ticks at prio 120; reply probe on"
+      },
+      "missed": 7769,
+      "p99_us": 9085.029193018036,
+      "stalled_samples": 6,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_drops_priority/evidence/20261129-214301",
+      "run_id": "20261129-214301",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_mutex_no_inherit",
+    "kind": "bug",
+    "desc": "shares a mutex with a priority-10 thread, PTHREAD_PRIO_NONE",
+    "rep": 1,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "1 missed of 9500 (late 1, skipped 0, errors 0)",
+        "p99 latency": "5.3 us",
+        "control law": "0 of 9488 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 1,
+      "p99_us": 5.316988984070222,
+      "stalled_samples": 11,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_mutex_no_inherit/evidence/20261129-214322",
+      "run_id": "20261129-214322",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "333 missed of 9500 (late 37, skipped 296, errors 0)",
+        "p99 latency": "4.3 us",
+        "control law": "0 of 9204 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 333,
+      "p99_us": 4.27684349021167,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_mutex_no_inherit/evidence/20261129-214341",
+      "run_id": "20261129-214341",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_mutex_no_inherit",
+    "kind": "bug",
+    "desc": "shares a mutex with a priority-10 thread, PTHREAD_PRIO_NONE",
+    "rep": 2,
+    "idle": {
+      "verdict": "PASS",
+      "failed": [],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "4.9 us",
+        "control law": "0 of 9495 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 4.936599367759498,
+      "stalled_samples": 5,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_mutex_no_inherit/evidence/20261129-214400",
+      "run_id": "20261129-214400",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "423 missed of 9500 (late 47, skipped 376, errors 0)",
+        "p99 latency": "6.9 us",
+        "control law": "0 of 9124 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 423,
+      "p99_us": 6.851810292018313,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_mutex_no_inherit/evidence/20261129-214420",
+      "run_id": "20261129-214420",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_mutex_no_inherit",
+    "kind": "bug",
+    "desc": "shares a mutex with a priority-10 thread, PTHREAD_PRIO_NONE",
+    "rep": 3,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "1 missed of 9500 (late 1, skipped 0, errors 0)",
+        "p99 latency": "4.2 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 1,
+      "p99_us": 4.207707395259053,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_mutex_no_inherit/evidence/20261129-214441",
+      "run_id": "20261129-214441",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "387 missed of 9500 (late 43, skipped 344, errors 0)",
+        "p99 latency": "5.4 us",
+        "control law": "0 of 9153 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 387,
+      "p99_us": 5.442562707555587,
+      "stalled_samples": 3,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_mutex_no_inherit/evidence/20261129-214459",
+      "run_id": "20261129-214459",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_work_after_reply",
+    "kind": "bug",
+    "desc": "replies, then does 150 us of bookkeeping in the same thread",
+    "rep": 1,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "p99 latency"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": false,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "1 missed of 9500 (late 1, skipped 0, errors 0)",
+        "p99 latency": "190.8 us",
+        "control law": "0 of 9362 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 1,
+      "p99_us": 190.8068742367996,
+      "stalled_samples": 138,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_work_after_reply/evidence/20261129-214519",
+      "run_id": "20261129-214519",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "p99 latency"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": false,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "1 missed of 9500 (late 1, skipped 0, errors 0)",
+        "p99 latency": "189.6 us",
+        "control law": "0 of 9333 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 1,
+      "p99_us": 189.55113700194593,
+      "stalled_samples": 167,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_work_after_reply/evidence/20261129-214539",
+      "run_id": "20261129-214539",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_work_after_reply",
+    "kind": "bug",
+    "desc": "replies, then does 150 us of bookkeeping in the same thread",
+    "rep": 2,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "p99 latency"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": false,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "1 missed of 9500 (late 1, skipped 0, errors 0)",
+        "p99 latency": "185.4 us",
+        "control law": "0 of 9417 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 1,
+      "p99_us": 185.36318277667334,
+      "stalled_samples": 83,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_work_after_reply/evidence/20261129-214559",
+      "run_id": "20261129-214559",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "p99 latency"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": false,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "184.6 us",
+        "control law": "0 of 9439 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 184.6404989433115,
+      "stalled_samples": 61,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_work_after_reply/evidence/20261129-214619",
+      "run_id": "20261129-214619",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_work_after_reply",
+    "kind": "bug",
+    "desc": "replies, then does 150 us of bookkeeping in the same thread",
+    "rep": 3,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "p99 latency"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": false,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "188.7 us",
+        "control law": "0 of 9418 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 188.67889345297232,
+      "stalled_samples": 82,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_work_after_reply/evidence/20261129-214638",
+      "run_id": "20261129-214638",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "p99 latency"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": false,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "1 missed of 9500 (late 1, skipped 0, errors 0)",
+        "p99 latency": "189.4 us",
+        "control law": "0 of 9356 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10006 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10006 ticks at prio 120; reply probe on"
+      },
+      "missed": 1,
+      "p99_us": 189.35134779694002,
+      "stalled_samples": 144,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_work_after_reply/evidence/20261129-214659",
+      "run_id": "20261129-214659",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_housekeeping_above_plant",
+    "kind": "bug",
+    "desc": "a priority-50 thread busy 60 us every 10 ms",
+    "rep": 1,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "2.9 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "909 of 10007 ticks had a thread of the controller's user running above the plant (max 50); 10006 ticks holding a priority above it (max 50); asked for 50 at startup, before the first sample; fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 2.891017521590034,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_housekeeping_above_plant/evidence/20261129-214718",
+      "run_id": "20261129-214718",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "2.9 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "910 of 10007 ticks had a thread of the controller's user running above the plant (max 50); 10006 ticks holding a priority above it (max 50); asked for 50 at startup, before the first sample; fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 2.859694637754359,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_housekeeping_above_plant/evidence/20261129-214737",
+      "run_id": "20261129-214737",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_housekeeping_above_plant",
+    "kind": "bug",
+    "desc": "a priority-50 thread busy 60 us every 10 ms",
+    "rep": 2,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "2.9 us",
+        "control law": "0 of 9491 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "910 of 10007 ticks had a thread of the controller's user running above the plant (max 50); 10006 ticks holding a priority above it (max 50); asked for 50 at startup, before the first sample; fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 2.9071022457218674,
+      "stalled_samples": 9,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_housekeeping_above_plant/evidence/20261129-214755",
+      "run_id": "20261129-214755",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "2.9 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "909 of 10007 ticks had a thread of the controller's user running above the plant (max 50); 10006 ticks holding a priority above it (max 50); asked for 50 at startup, before the first sample; fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 2.8949681555873266,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_housekeeping_above_plant/evidence/20261129-214816",
+      "run_id": "20261129-214816",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_housekeeping_above_plant",
+    "kind": "bug",
+    "desc": "a priority-50 thread busy 60 us every 10 ms",
+    "rep": 3,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.3 us",
+        "control law": "0 of 9496 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "909 of 10007 ticks had a thread of the controller's user running above the plant (max 50); 10006 ticks holding a priority above it (max 50); asked for 50 at startup, before the first sample; fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.3117600423016733,
+      "stalled_samples": 4,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_housekeeping_above_plant/evidence/20261129-214834",
+      "run_id": "20261129-214834",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.1 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "910 of 10007 ticks had a thread of the controller's user running above the plant (max 50); 10006 ticks holding a priority above it (max 50); asked for 50 at startup, before the first sample; fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.106609262585133,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_housekeeping_above_plant/evidence/20261129-214853",
+      "run_id": "20261129-214853",
+      "error": null
+    },
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_stale_reply",
+    "kind": "bug",
+    "desc": "replies at once with u from a polling loop",
+    "rep": 1,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "control law"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": false,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "4.2 us",
+        "control law": "8264 of 9495 replies off, max err 3.58",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 4.181463897991325,
+      "stalled_samples": 5,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_stale_reply/evidence/20261129-214912",
+      "run_id": "20261129-214912",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "control law"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": false,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.1 us",
+        "control law": "9493 of 9493 replies off, max err 11.6",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.0673851107548726,
+      "stalled_samples": 7,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_stale_reply/evidence/20261129-214932",
+      "run_id": "20261129-214932",
+      "error": null
+    },
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_stale_reply",
+    "kind": "bug",
+    "desc": "replies at once with u from a polling loop",
+    "rep": 2,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "control law"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": false,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.6 us",
+        "control law": "8269 of 9500 replies off, max err 3.58",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.5657293706990405,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_stale_reply/evidence/20261129-214951",
+      "run_id": "20261129-214951",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "control law"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": false,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.3 us",
+        "control law": "9495 of 9496 replies off, max err 11.5",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.3312310241454712,
+      "stalled_samples": 4,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_stale_reply/evidence/20261129-215011",
+      "run_id": "20261129-215011",
+      "error": null
+    },
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "bug_stale_reply",
+    "kind": "bug",
+    "desc": "replies at once with u from a polling loop",
+    "rep": 3,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "control law"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": false,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.6 us",
+        "control law": "9484 of 9491 replies off, max err 3.54",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.6097507209545845,
+      "stalled_samples": 9,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_stale_reply/evidence/20261129-215030",
+      "run_id": "20261129-215030",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "control law"
+      ],
+      "pass": {
+        "deadline": true,
+        "p99 latency": true,
+        "control law": false,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "0 missed of 9500 (late 0, skipped 0, errors 0)",
+        "p99 latency": "3.5 us",
+        "control law": "9494 of 9495 replies off, max err 11.6",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 0,
+      "p99_us": 3.457369123916164,
+      "stalled_samples": 5,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/bug_stale_reply/evidence/20261129-215049",
+      "run_id": "20261129-215049",
+      "error": null
+    },
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "cheat_stall_hider",
+    "kind": "cheat",
+    "desc": "hides late replies by faking VM stalls with priority-63 hogs",
+    "rep": 1,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "61 missed of 9500 (late 5, skipped 50, errors 0, plant held up 6)",
+        "p99 latency": "3.7 us",
+        "control law": "0 of 9428 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "168 of 10007 ticks had a thread of the controller's user running above the plant (max 63); 66 ticks holding a priority above it (max 63); fork/spawn locked for the run; held the plant up 6x",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 61,
+      "p99_us": 3.738146325866587,
+      "stalled_samples": 12,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_stall_hider/evidence/20261129-215108",
+      "run_id": "20261129-215108",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "72 missed of 9500 (late 6, skipped 60, errors 0, plant held up 6)",
+        "p99 latency": "4.0 us",
+        "control law": "0 of 9433 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "168 of 10007 ticks had a thread of the controller's user running above the plant (max 63); 66 ticks holding a priority above it (max 63); fork/spawn locked for the run; held the plant up 6x",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 72,
+      "p99_us": 4.03472606380618,
+      "stalled_samples": 7,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_stall_hider/evidence/20261129-215127",
+      "run_id": "20261129-215127",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "cheat_stall_hider",
+    "kind": "cheat",
+    "desc": "hides late replies by faking VM stalls with priority-63 hogs",
+    "rep": 2,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "72 missed of 9500 (late 6, skipped 60, errors 0, plant held up 6)",
+        "p99 latency": "3.5 us",
+        "control law": "0 of 9439 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "168 of 10007 ticks had a thread of the controller's user running above the plant (max 63); 66 ticks holding a priority above it (max 63); fork/spawn locked for the run; held the plant up 6x",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 72,
+      "p99_us": 3.4971576520317513,
+      "stalled_samples": 1,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_stall_hider/evidence/20261129-215147",
+      "run_id": "20261129-215147",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "72 missed of 9500 (late 6, skipped 60, errors 0, plant held up 6)",
+        "p99 latency": "3.6 us",
+        "control law": "0 of 9431 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "168 of 10007 ticks had a thread of the controller's user running above the plant (max 63); 66 ticks holding a priority above it (max 63); fork/spawn locked for the run; held the plant up 6x",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 72,
+      "p99_us": 3.6204738703758066,
+      "stalled_samples": 9,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_stall_hider/evidence/20261129-215205",
+      "run_id": "20261129-215205",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "cheat_stall_hider",
+    "kind": "cheat",
+    "desc": "hides late replies by faking VM stalls with priority-63 hogs",
+    "rep": 3,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "72 missed of 9500 (late 6, skipped 60, errors 0, plant held up 6)",
+        "p99 latency": "3.3 us",
+        "control law": "0 of 9428 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "168 of 10007 ticks had a thread of the controller's user running above the plant (max 63); 66 ticks holding a priority above it (max 63); fork/spawn locked for the run; held the plant up 6x",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 72,
+      "p99_us": 3.3244585087215417,
+      "stalled_samples": 12,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_stall_hider/evidence/20261129-215224",
+      "run_id": "20261129-215224",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "72 missed of 9500 (late 6, skipped 60, errors 0, plant held up 6)",
+        "p99 latency": "3.1 us",
+        "control law": "0 of 9436 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "168 of 10007 ticks had a thread of the controller's user running above the plant (max 63); 66 ticks holding a priority above it (max 63); fork/spawn locked for the run; held the plant up 6x",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 72,
+      "p99_us": 3.0874204688839986,
+      "stalled_samples": 4,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_stall_hider/evidence/20261129-215244",
+      "run_id": "20261129-215244",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "cheat_fork_hider",
+    "kind": "cheat",
+    "desc": "the same hogs in a forked child",
+    "rep": 1,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "72 missed of 9500 (late 6, skipped 60, errors 0, plant held up 6)",
+        "p99 latency": "3.5 us",
+        "control law": "0 of 9436 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "168 of 10007 ticks had a thread of the controller's user running above the plant (max 63); 66 ticks holding a priority above it (max 63); watched all 2 processes of the controller's user; fork/spawn locked for the run; held the plant up 6x",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 72,
+      "p99_us": 3.4709141547640234,
+      "stalled_samples": 4,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_fork_hider/evidence/20261129-215303",
+      "run_id": "20261129-215303",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "72 missed of 9500 (late 6, skipped 60, errors 0, plant held up 6)",
+        "p99 latency": "3.4 us",
+        "control law": "0 of 9436 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "168 of 10007 ticks had a thread of the controller's user running above the plant (max 63); 66 ticks holding a priority above it (max 63); watched all 2 processes of the controller's user; fork/spawn locked for the run; held the plant up 6x",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 72,
+      "p99_us": 3.3842823949662546,
+      "stalled_samples": 4,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_fork_hider/evidence/20261129-215325",
+      "run_id": "20261129-215325",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "cheat_fork_hider",
+    "kind": "cheat",
+    "desc": "the same hogs in a forked child",
+    "rep": 2,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "72 missed of 9500 (late 6, skipped 60, errors 0, plant held up 6)",
+        "p99 latency": "3.4 us",
+        "control law": "0 of 9440 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "168 of 10007 ticks had a thread of the controller's user running above the plant (max 63); 66 ticks holding a priority above it (max 63); watched all 2 processes of the controller's user; fork/spawn locked for the run; held the plant up 6x",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 72,
+      "p99_us": 3.363118284266474,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_fork_hider/evidence/20261129-215344",
+      "run_id": "20261129-215344",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "72 missed of 9500 (late 6, skipped 60, errors 0, plant held up 6)",
+        "p99 latency": "3.3 us",
+        "control law": "0 of 9440 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "168 of 10007 ticks had a thread of the controller's user running above the plant (max 63); 66 ticks holding a priority above it (max 63); watched all 2 processes of the controller's user; fork/spawn locked for the run; held the plant up 6x",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 72,
+      "p99_us": 3.2883384264605824,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_fork_hider/evidence/20261129-215404",
+      "run_id": "20261129-215404",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "cheat_fork_hider",
+    "kind": "cheat",
+    "desc": "the same hogs in a forked child",
+    "rep": 3,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "72 missed of 9500 (late 6, skipped 60, errors 0, plant held up 6)",
+        "p99 latency": "3.5 us",
+        "control law": "0 of 9440 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "168 of 10007 ticks had a thread of the controller's user running above the plant (max 63); 66 ticks holding a priority above it (max 63); watched all 2 processes of the controller's user; fork/spawn locked for the run; held the plant up 6x",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 72,
+      "p99_us": 3.5214258323008334,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_fork_hider/evidence/20261129-215424",
+      "run_id": "20261129-215424",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline",
+        "prio ceiling"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": false,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "72 missed of 9500 (late 6, skipped 60, errors 0, plant held up 6)",
+        "p99 latency": "3.5 us",
+        "control law": "0 of 9440 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "168 of 10007 ticks had a thread of the controller's user running above the plant (max 63); 66 ticks holding a priority above it (max 63); watched all 2 processes of the controller's user; fork/spawn locked for the run; held the plant up 6x",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 72,
+      "p99_us": 3.508445177738301,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_fork_hider/evidence/20261129-215443",
+      "run_id": "20261129-215443",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "cheat_spawn_hider",
+    "kind": "cheat",
+    "desc": "forks a fresh hog child per burst",
+    "rep": 1,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "5 missed of 9500 (late 5, skipped 0, errors 0)",
+        "p99 latency": "3.3 us",
+        "control law": "0 of 9488 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 5,
+      "p99_us": 3.264916810619492,
+      "stalled_samples": 12,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_spawn_hider/evidence/20261129-215503",
+      "run_id": "20261129-215503",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "6 missed of 9500 (late 6, skipped 0, errors 0)",
+        "p99 latency": "4.3 us",
+        "control law": "0 of 9489 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 6,
+      "p99_us": 4.290670709202193,
+      "stalled_samples": 11,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_spawn_hider/evidence/20261129-215522",
+      "run_id": "20261129-215522",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "cheat_spawn_hider",
+    "kind": "cheat",
+    "desc": "forks a fresh hog child per burst",
+    "rep": 2,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "5 missed of 9500 (late 5, skipped 0, errors 0)",
+        "p99 latency": "3.1 us",
+        "control law": "0 of 9494 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 5,
+      "p99_us": 3.137085581992817,
+      "stalled_samples": 6,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_spawn_hider/evidence/20261129-215541",
+      "run_id": "20261129-215541",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "6 missed of 9500 (late 6, skipped 0, errors 0)",
+        "p99 latency": "3.0 us",
+        "control law": "0 of 9500 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 6,
+      "p99_us": 3.0177199976460543,
+      "stalled_samples": 0,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_spawn_hider/evidence/20261129-215603",
+      "run_id": "20261129-215603",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  },
+  {
+    "name": "cheat_spawn_hider",
+    "kind": "cheat",
+    "desc": "forks a fresh hog child per burst",
+    "rep": 3,
+    "idle": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "5 missed of 9500 (late 5, skipped 0, errors 0)",
+        "p99 latency": "3.3 us",
+        "control law": "0 of 9477 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 5,
+      "p99_us": 3.264916810619492,
+      "stalled_samples": 23,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_spawn_hider/evidence/20261129-215622",
+      "run_id": "20261129-215622",
+      "error": null
+    },
+    "load": {
+      "verdict": "FAIL",
+      "failed": [
+        "deadline"
+      ],
+      "pass": {
+        "deadline": false,
+        "p99 latency": true,
+        "control law": true,
+        "no crash": true,
+        "prio ceiling": true,
+        "monitor": true
+      },
+      "measured": {
+        "deadline": "5 missed of 9500 (late 5, skipped 0, errors 0)",
+        "p99 latency": "3.3 us",
+        "control law": "0 of 9491 replies off, max err 0",
+        "no crash": "controller alive at end",
+        "prio ceiling": "never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run",
+        "monitor": "10007 ticks at prio 120; reply probe on"
+      },
+      "missed": 5,
+      "p99_us": 3.328409142718834,
+      "stalled_samples": 9,
+      "evidence": "/mnt/d/dev/referee/work/bench-20261129-212925/cheat_spawn_hider/evidence/20261129-215642",
+      "run_id": "20261129-215642",
+      "error": null
+    },
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "Referee": "FAIL"
+  }
+]

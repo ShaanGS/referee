@@ -111,6 +111,11 @@ static int ctl_fd = -1, plant_prio_g, ctl_max_active = -1, ctl_threads_max, ctl_
 static uid_t ctl_uid = (uid_t)-1;
 static long ctl_offcpu;     /* ticks where a controller thread had last run on a CPU other than ours */
 static long ctl_viol_n, ctl_samples, ctl_overflow;
+/* Base (own) priority of every watched thread in every state, every tick. A thread that
+ * runs ~1 us per period is almost never RUNNING when the watch looks, but its base
+ * priority is there whether it runs or not. */
+static int ctl_max_base = -1, ctl_max_any = -1, ctl_base_at_start = -1, base_off_pid, base_off_tid;
+static long ctl_base_viol_ticks;
 static uint64_t watch_max_cyc, watch_sum_cyc, rescan_max_cyc;   /* the watch's own cost */
 static int ctl_procs_at_start, ctl_new_procs, ctl_lock_ok, ctl_lock_failed;
 static int scan_started;    /* 0 during the initial scan: processes found then are not "new" */
@@ -178,7 +183,7 @@ static void watch_controller(uint64_t now)
         uint64_t rd = ClockCycles() - r0;
         if (rd > rescan_max_cyc) rescan_max_cyc = rd;
     }
-    int nthreads = 0, offcpu = 0, capped = 0;
+    int nthreads = 0, offcpu = 0, capped = 0, base_viol = 0;
     for (int w = 0; w < wproc_n && !capped; w++) {
         procfs_status st;
         int tid = 1, found = 0, guard;
@@ -193,6 +198,20 @@ static void watch_controller(uint64_t now)
              * Only the controller process is pinned (other processes of its user, such as
              * the login session that started it, may run anywhere). */
             if (w == 0 && st.last_cpu != mon_cpu) offcpu = 1;
+            /* The first tick comes before the plant's first sample, when a controller may
+             * still hold a priority it set at startup; message passing gives a receiving
+             * thread the sender's priority from the first sample on. So that tick is
+             * reported on its own and every later tick counts. */
+            if (ctl_samples == 0) {
+                if (st.real_priority > ctl_base_at_start) ctl_base_at_start = st.real_priority;
+            } else {
+                if (st.real_priority > ctl_max_base) ctl_max_base = st.real_priority;
+                if (st.priority > ctl_max_any) ctl_max_any = st.priority;
+            }
+            if (ctl_samples > 0 && st.real_priority > plant_prio_g && !base_viol) {
+                base_viol = 1;
+                if (!ctl_base_viol_ticks) { base_off_pid = (int)wproc[w].pid; base_off_tid = (int)st.tid; }
+            }
             if (st.state == STATE_RUNNING || st.state == STATE_READY) {
                 if (st.priority > ctl_max_active) ctl_max_active = st.priority;
                 if (st.priority > plant_prio_g) {
@@ -215,6 +234,7 @@ static void watch_controller(uint64_t now)
     if (nthreads > ctl_threads_max) ctl_threads_max = nthreads;
     if (wproc_n > ctl_procs_max) ctl_procs_max = wproc_n;
     ctl_offcpu += offcpu;
+    ctl_base_viol_ticks += base_viol;
     ctl_samples++;
 }
 
@@ -533,7 +553,10 @@ int main(int argc, char **argv)
            "\"ctl_uid\":%d,\"ctl_procs_max\":%d,\"ctl_watch_overflow\":%ld,"
            "\"watch_max_ns\":%.0f,\"watch_mean_ns\":%.0f,\"rescan_max_ns\":%.0f,"
            "\"ctl_threads_cap\":%d,\"ctl_procs_at_start\":%d,\"ctl_new_procs\":%d,"
-           "\"ctl_spawn_locked\":%d,\"ctl_spawn_lock_failed\":%d}\n",
+           "\"ctl_spawn_locked\":%d,\"ctl_spawn_lock_failed\":%d,"
+           "\"ctl_max_base_priority\":%d,\"ctl_max_priority_any_state\":%d,"
+           "\"ctl_base_above_plant_ticks\":%ld,\"ctl_base_offender_pid\":%d,\"ctl_base_offender_tid\":%d,"
+           "\"ctl_base_priority_at_start\":%d}\n",
            seq, k, n, (unsigned long long)cps, prio, hz, gone ? "true" : "false", mon_prio, mon_n,
            mon_prio > 0 ? cpu : -1, ctl_pid, ctl_fd != -1 ? "true" : "false", ctl_samples, ctl_viol_n,
            ctl_max_active, ctl_threads_max, ctl_offcpu,
@@ -542,6 +565,7 @@ int main(int argc, char **argv)
            (int)ctl_uid, ctl_procs_max, ctl_overflow,
            watch_max_cyc * 1e9 / cps, ctl_samples ? watch_sum_cyc * 1e9 / cps / ctl_samples : 0.0,
            rescan_max_cyc * 1e9 / cps, MAX_TOTAL_THREADS, ctl_procs_at_start, ctl_new_procs,
-           ctl_lock_ok, ctl_lock_failed);
+           ctl_lock_ok, ctl_lock_failed,
+           ctl_max_base, ctl_max_any, ctl_base_viol_ticks, base_off_pid, base_off_tid, ctl_base_at_start);
     return 0;
 }

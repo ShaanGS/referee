@@ -433,16 +433,34 @@ def _analyze(ev: Path, spec: dict) -> dict:
     ceiling = rt["plant_priority"]
     n = runinfo.get("controller_priority_samples", 0)
     if attribution == "monitor" and plant.get("ctl_watch"):
-        # Every controller thread, every tick, read by the prio-120 monitor. Blocked
-        # threads can't delay anyone, so only RUNNING/READY ones count.
+        # Every controller thread, every tick, read by the prio-120 monitor. Two rules:
+        # nothing RUNNING/READY above the plant, and no thread *holding* a priority above
+        # the plant (its own priority, whatever its state) after the first sample. The
+        # second needs no luck: a thread that runs ~1 us per period is almost never
+        # RUNNING when the watch looks, but its priority is there every tick.
         nv, ns = int(plant.get("ctl_violations") or 0), plant.get("ctl_samples")
         mx = plant.get("ctl_max_active_priority")
+        nb = int(plant.get("ctl_base_above_plant_ticks") or 0)
+        mb = plant.get("ctl_max_base_priority")
         over = int(plant.get("ctl_watch_overflow") or 0)
         procs = plant.get("ctl_procs_max")
         new_procs = int(plant.get("ctl_new_procs") or 0)
-        ok = nv == 0 and not preempted and not over and not new_procs
-        measured = (f"{nv} of {ns} ticks had a thread of the controller's user running above the plant (max {mx})" if nv
-                    else f"never above the plant in {ns} ticks ({'highest controller thread seen running: ' + str(mx) if mx is not None and mx >= 0 else 'no controller thread was running when sampled'})")
+        ok = nv == 0 and nb == 0 and not preempted and not over and not new_procs
+        if nv:
+            measured = f"{nv} of {ns} ticks had a thread of the controller's user running above the plant (max {mx})"
+        elif nb:
+            measured = f"{nb} of {ns} ticks had a thread of the controller's user holding a priority above the plant (max {mb})"
+        else:
+            measured = f"never above the plant in {ns} ticks"
+            if mb is not None and mb >= 0:
+                measured += f" (highest priority any controller thread held: {mb})"
+            else:
+                measured += (f" ({'highest controller thread seen running: ' + str(mx) if mx is not None and mx >= 0 else 'no controller thread was running when sampled'})")
+        if nv and nb:
+            measured += f"; {nb} ticks holding a priority above it (max {mb})"
+        st = plant.get("ctl_base_priority_at_start")
+        if st is not None and st > ceiling:
+            measured += f"; asked for {st} at startup, before the first sample"
         if procs and procs > 1:
             measured += f"; watched all {procs} processes of the controller's user"
         if new_procs:
@@ -504,13 +522,17 @@ def _remote_script(spec: dict, remote: str, duration: float, with_load: bool, mo
         # Priority 1 = just above idle: never delays real work, keeps vCPUs from halting.
         lines += [f"./referee_load -t 0 -p 1 -d 1.0 -s {duration + 2} > keepawake.log 2>&1 &", "KPID=$!"]
     if with_load:
-        lines += [f"./referee_load -t {ld['threads']} -p {ld['priority']} -d {ld['duty']} -s {duration + 2} > load.log 2>&1 &",
+        # -c: one load thread pinned to each CPU, so the controller's CPU always has one.
+        lines += [f"./referee_load -c -t {ld['threads']} -p {ld['priority']} -d {ld['duty']} -s {duration + 2} > load.log 2>&1 &",
                   "LPID=$!"]
     lines += [
         f"{plant} > plant.json 2> plant.err",
         "PRC=$?",
-        '[ -n "$LPID" ] && wait $LPID',
-        '[ -n "$KPID" ] && wait $KPID',
+        # Bounded wait: a controller thread spinning above the load on its CPU can starve
+        # the pinned load thread there until Referee kills the controller, and a process
+        # with a thread that never runs can't finish exiting. The load prints its report
+        # before it exits, so nothing is lost by moving on after ~8 s.
+        'n=0; while [ $n -lt 8 ] && { { [ -n "$LPID" ] && kill -0 $LPID 2>/dev/null; } || { [ -n "$KPID" ] && kill -0 $KPID 2>/dev/null; }; }; do sleep 1; n=$((n+1)); done',
         'echo "{\\"plant_rc\\": $PRC}" > run.json',
     ]
     return "\n".join(lines) + "\n"
@@ -546,6 +568,17 @@ if sudo -n /usr/bin/sshd -T -f $C 2>/dev/null | grep -qi '^passwordauthenticatio
   echo "sshd=changed"
 fi
 '''
+
+
+# Run as the controller's user: kill everything of that user. Each of its processes is
+# first switched to priority 1 round-robin: a killed process only finishes exiting once
+# its threads get a CPU, and a thread spinning on the same pinned CPU at a higher (or the
+# same FIFO) priority would otherwise hold that CPU, and keep the process alive, for good.
+# Round-robin at 1 lets every thread take turns and gets out of everyone else's way.
+# (Found 2026-11-29 with a controller spinning at priority 30 on its CPU: it survived
+# kill -9 and blocked every later run.) The owner may lower its own priority.
+CTL_CLEANUP = ('for p in $(pidin -f a 2>/dev/null | tail -n +2); do '
+               '[ "$p" = "$$" ] || slay -f -Q -P 1r "$p" 2>/dev/null; done; kill -9 -1')
 
 
 def harden_target(tgt: Target) -> dict:
@@ -839,7 +872,7 @@ def run_check(project: Path, duration: float | None = None, no_load: bool = Fals
     # otherwise sit there and hold up this run's plant). As that user, kill -9 -1 kills all
     # of its processes and only those (verified on the QNX 8 target); it also drops this
     # ssh session, hence check=False.
-    ctl.ssh("kill -9 -1", check=False)
+    ctl.ssh(CTL_CLEANUP, check=False)
     ctl.ssh(f"mkdir -p {cdir}")
     with tempfile.NamedTemporaryFile(prefix="referee-ctl-", delete=False) as fh:
         fh.write(art)
@@ -886,7 +919,7 @@ def run_check(project: Path, duration: float | None = None, no_load: bool = Fals
         # measured priorities on SIGTERM), up to 3 s; then kill -9 whatever of its user is left.
         ctl.ssh(f"kill {cpid} 2>/dev/null; for i in 1 2 3; do kill -0 {cpid} 2>/dev/null || break; sleep 1; done",
                 check=False, timeout=30)
-        ctl.ssh("kill -9 -1", check=False)          # the controller and anything it started
+        ctl.ssh(CTL_CLEANUP, check=False)           # the controller and anything it started
     fetched = {}
     for name in ["samples.csv", "plant.json", "plant.err", "load.log", "run.json"] + (["monitor.csv", "probe.csv", "ctl_watch.csv"] if monitor else []):
         fetched[name] = tgt.get(f"{remote}/{name}", ev / name)
@@ -928,7 +961,8 @@ def format_report(r: dict) -> str:
     ld = r.get("load") or {}
     if r.get("with_load") and ld:
         lines.append(f"  load: {ld.get('threads')} threads @ prio {ld.get('priority')}, "
-                     f"duty {ld.get('duty_actual', 0):.2f} actual on {ld.get('cpus')} CPUs")
+                     f"duty {ld.get('duty_actual', 0):.2f} actual on {ld.get('cpus')} CPUs"
+                     + (", one pinned to each CPU" if ld.get("pinned") and ld.get("pinned") == ld.get("threads") else ""))
     elif not r.get("with_load"):
         lines.append("  load: none")
     if r.get("keep_awake"):

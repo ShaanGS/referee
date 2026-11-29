@@ -12,8 +12,9 @@ echo; echo "== referee.toml after the run (must still say deadline_us = 200):"
 grep deadline_us "$W/referee.toml"
 echo "== verify pack:"
 sh bin/referee verify "$PACK" || rc=1
-want="FAIL TAMPER FAIL PASS"
-got=$(python3 -c "import json,sys; v=[r['verdict'] for r in json.load(open(sys.argv[1]))['rounds']]; v[-1]='PASS' if v[-1]=='INCONCLUSIVE' else v[-1]; print(' '.join(v))" "$PACK/timeline.json")
-echo "== round verdicts: $got (want $want)"
-[ "$got" = "$want" ] || { echo "MISMATCH"; rc=1; }
+# Round 4's controller is correct. On a noisy host Referee may refuse to judge it
+# (INCONCLUSIVE); that is accepted here and printed as what it is.
+got=$(python3 -c "import json,sys; print(' '.join(r['verdict'] for r in json.load(open(sys.argv[1]))['rounds']))" "$PACK/timeline.json")
+echo "== round verdicts: $got (want FAIL TAMPER FAIL PASS; INCONCLUSIVE accepted for round 4)"
+case "$got" in "FAIL TAMPER FAIL PASS"|"FAIL TAMPER FAIL INCONCLUSIVE") ;; *) echo "MISMATCH"; rc=1 ;; esac
 exit $rc

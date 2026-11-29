@@ -2,14 +2,19 @@
 # Runs every codelab step (codelab/README.md) on the QNX target and checks the
 # verdicts and log lines the codelab promises. Same flow a learner follows:
 # copy the starter project, drop in each step's controller, run `referee check`.
+#   bash tests/run_codelab.sh            all steps
+#   bash tests/run_codelab.sh --step 7   only step 7 (and its exercise)
 cd "$(dirname "$0")/.." || exit 1
+only=""
+[ "$1" = "--step" ] && only="$2"
 W="work/codelab-$(date +%H%M%S)"
 mkdir -p work && cp -r examples/pid/agent_demo "$W"
 R="sh bin/referee check --project $W ${DURATION:+--duration $DURATION}"
 fails=0
 
-step() {  # step <name> <controller.c or -> <want verdict> [grep pattern in output] [grep pattern in controller.log]
-  name="$1" src="$2" want="$3" pat="$4" logpat="$5"
+step() {  # step <n> <name> <controller.c or -> <want verdict> [grep pattern in output] [grep pattern in controller.log]
+  n="$1" name="$2" src="$3" want="$4" pat="$5" logpat="$6"
+  [ -n "$only" ] && [ "$n" != "$only" ] && return
   [ "$src" != - ] && cp "$src" "$W/src/controller.c"
   echo "==== $name"
   out="$($R)"; echo "$out"
@@ -30,10 +35,14 @@ step() {  # step <name> <controller.c or -> <want verdict> [grep pattern in outp
   echo
 }
 
-step "step 3 (starter stub)"  -                                FAIL
-step "step 4 (echo u=0)"      codelab/steps/step4_echo.c       FAIL '\[FAIL\] control law'
-step "step 5 (PID)"           codelab/steps/step5_pid.c        PASS
-step "step 6 (inheritance)"   codelab/steps/step6_inherit.c    PASS '' 'before any message: running at 10|handling sample 2000: running at 40'
-step "step 7 (worker)"        codelab/steps/step7_worker.c     FAIL '\[FAIL\] deadline' 'worker replying to sample [0-9]*: running at 10'
+sed 's/^#define WORKER_PRIO 40$/#define WORKER_PRIO 41/' codelab/steps/step7_fix.c > "$W/step7_fix41.c"
+
+step 3 "step 3 (starter stub)"  -                                FAIL
+step 4 "step 4 (echo u=0)"      codelab/steps/step4_echo.c       FAIL '\[FAIL\] control law'
+step 5 "step 5 (PID)"           codelab/steps/step5_pid.c        PASS
+step 6 "step 6 (inheritance)"   codelab/steps/step6_inherit.c    PASS '' 'before any message: running at 10|handling sample 2000: running at 40'
+step 7 "step 7 (worker)"        codelab/steps/step7_worker.c     FAIL '\[FAIL\] deadline' 'worker replying to sample [0-9]*: running at 10'
+step 7 "step 7 exercise (worker at 40)" codelab/steps/step7_fix.c PASS '' 'worker replying to sample [0-9]*: running at 40'
+step 7 "step 7 exercise (worker at 41)" "$W/step7_fix41.c"       FAIL '\[FAIL\] prio ceiling'
 echo "codelab mismatches: $fails"
 exit $fails

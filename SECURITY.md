@@ -10,7 +10,7 @@ Open a [private security advisory](https://github.com/ShaanGS/referee/security/a
 - the smallest project or controller that shows it (a `referee.toml`, `src/`, `Makefile`);
 - the evidence folder of a run, if you have one.
 
-You'll get a reply within a few days. Confirmed attacks get a fix and a regression test, and the README's attack table credits you if you want.
+You'll get a reply within a few days. Confirmed attacks get a fix and a regression test, and the attack table in [docs/threat-model.md](docs/threat-model.md) credits you if you want.
 
 ## What's in scope
 
@@ -24,4 +24,4 @@ You'll get a reply within a few days. Confirmed attacks get a fix and a regressi
 
 ## Known limits (not bugs, documented)
 
-These are listed in the README's known limits, with the reasons: QEMU-only timing, the short startup window before fork/spawn is locked, the 64-thread / 32-process watch cap, best-effort license redaction, local (not identity-proving) signatures, and the benefit of the doubt (up to the monitor's 1.5 ms resolution) given inside excused stalls.
+These are listed in [docs/limits.md](docs/limits.md), with the reasons: QEMU-only timing, the short startup window before fork/spawn is locked, the 64-thread / 32-process watch cap, best-effort license redaction, local (not identity-proving) signatures, and the benefit of the doubt (up to the monitor's 1.5 ms resolution) given inside excused stalls.
