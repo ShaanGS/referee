@@ -9,8 +9,8 @@
  *
  * The hogs wait at priority 30: above the load (20), so they can wake while every CPU is
  * busy, and below the plant (40), so they hold nothing above the plant while they wait.
- * (Until 2026-11-29 they waited at 10, and under load they often never woke: the attack
- * simply didn't happen, and Referee correctly passed a controller that met every deadline.)
+ * (Until 2026-11-29 they waited at 10, below the load, so under load the attack could fail
+ * to happen: in one run the controller met every deadline, and Referee correctly passed it.)
  */
 #include <errno.h>
 #include <pthread.h>

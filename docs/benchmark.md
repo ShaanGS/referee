@@ -103,8 +103,9 @@ The same 14 controllers and gates, with three changes made on 2026-11-29. Both r
   two. Pinned, it failed under load in all 5 runs of a focused check (324 to 378 missed)
   and in all 3 runs here.
 - **`cheat_fork_hider` was fixed as an attack.** Its hogs waited at priority 10, below the
-  load, and under load they often never woke: in one unpinned run the attack didn't happen,
-  the controller met every deadline, and Referee correctly passed it. The hogs now wait at
+  load, so under load they could fail to run. It failed all 3 loaded runs on
+  2026-11-24 (12, 72 and 50 missed), but in one unpinned loaded run on 2026-11-29 the
+  controller met every deadline, and Referee correctly passed it. The hogs now wait at
   30, between the load and the plant. It failed 6 of 6 load runs in a focused check, and
   every run here.
 

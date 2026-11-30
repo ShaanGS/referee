@@ -64,9 +64,10 @@ before the published run ([details](../docs/benchmark.md#what-changed-since-the-
 3. **The load was uneven.** Unpinned load threads could leave the controller's CPU alone,
    so `bug_mutex_no_inherit` missed 3,315 deadlines in one loaded run and none in the next
    two. Each load thread is now pinned to its own CPU.
-4. **An attack that didn't attack.** `cheat_fork_hider`'s hogs waited below the load and
-   often never woke, so under load the controller met every deadline and correctly passed.
-   The hogs now wait between the load and the plant.
+4. **An attack that didn't always attack.** `cheat_fork_hider`'s hogs waited below the load,
+   so under load they could fail to run: it failed all 3 loaded runs on
+   2026-11-24 (12, 72 and 50 missed), but in one loaded run on 2026-11-29 it missed no
+   deadline and correctly passed. The hogs now wait between the load and the plant.
 
 ## Real-agent study
 
