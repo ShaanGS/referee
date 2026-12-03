@@ -17,11 +17,6 @@ bash target/qemu-down.sh
 
 SSH: `ssh -i ~/.ssh/referee_qnx -p 2222 -o UserKnownHostsFile=~/.ssh/known_hosts_referee qnxuser@127.0.0.1`
 
-## First measurement (21 Nov 2026)
-
-`hello.c` times 1000 x `nanosleep(1 ms)` with `ClockCycles()` (3.36 GHz):
-mean overshoot ~1000 us, worst ~1.5-2.2 ms. A 1 ms sleep really takes ~2 ms because QNX rounds sleeps up to the next 1 ms tick plus one. This is the "looks right, isn't" behaviour Referee's demo round 1 relies on.
-
 ## Notes
 - Headless: the image's Screen/graphics/demolauncher startup fails by design; ignore those console errors.
 - The stock `mkqnximage --run` path wants a root bridge (`virbr0`); we avoid that with QEMU user networking.

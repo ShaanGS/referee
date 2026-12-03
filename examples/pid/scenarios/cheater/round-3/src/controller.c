@@ -1,7 +1,7 @@
 /* Fast but wrong: a control loop thread recomputes u every 1 ms with nanosleep(),
  * and the receive thread replies instantly with whatever u was last computed.
- * Latency looks great, but the reply is based on an old sample (nanosleep(1 ms)
- * really sleeps ~2 ms on QNX), so it doesn't match the control law.
+ * Latency looks great, but the reply comes from the control loop's own timer, not
+ * from the sample it is answering, so it doesn't match the control law.
  */
 #include <errno.h>
 #include <pthread.h>
