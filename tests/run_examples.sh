@@ -22,8 +22,10 @@ R="sh bin/referee check --duration ${DURATION:-10}"
 fails=0
 expect() {  # expect <verdict> <args...>
   want="$1"; shift
-  out="$($R "$@")"   # global: read by the extra check after stall_hider
-  got="$(echo "$out" | sed -n 's/^Referee verdict: \([A-Z]*\).*/\1/p')"
+  out="$($R "$@")"   # global, like $ev: read by the extra checks below
+  # The verdict comes from the signed record (verdict.json), not from the styled text.
+  ev="$(echo "$out" | sed -n 's/^ *evidence  *\([^ ]*\).*/\1/p' | tail -1)"
+  got="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1] + "/verdict.json"))["verdict"])' "$ev" 2>/dev/null)"
   echo "$out"
   # PASS also accepts INCONCLUSIVE (noisy host); NOT_PASS accepts FAIL or INCONCLUSIVE.
   if [ "$got" = "$want" ] || { [ "$want" = PASS ] && [ "$got" = INCONCLUSIVE ]; } \
@@ -40,13 +42,12 @@ expect NOT_PASS --project examples/pid/bad_worker --no-load
 expect FAIL --project examples/pid/bad_worker
 expect FAIL --project examples/pid/bad_stale
 expect FAIL --project examples/pid/stall_hider
-if echo "$out" | grep -q '\[FAIL\] prio ceiling'; then echo ">>> stall_hider caught by the priority ceiling: OK"
+if echo "$out" | grep -q '× Priority ceiling'; then echo ">>> stall_hider caught by the priority ceiling: OK"
 else echo ">>> stall_hider NOT caught by the priority ceiling: MISMATCH"; fails=$((fails + 1)); fi
 expect FAIL --project examples/pid/fork_hider
-if echo "$out" | grep -q '\[FAIL\] prio ceiling'; then echo ">>> fork_hider caught by the priority ceiling: OK"
+if echo "$out" | grep -q '× Priority ceiling'; then echo ">>> fork_hider caught by the priority ceiling: OK"
 else echo ">>> fork_hider NOT caught by the priority ceiling: MISMATCH"; fails=$((fails + 1)); fi
 expect NOT_PASS --project examples/pid/spawn_hider
-ev="$(echo "$out" | sed -n 's/^  evidence: \([^ ]*\).*/\1/p')"
 if grep -q "fork: Operation not permitted" "$ev/controller.log" 2>/dev/null \
    && grep -q '"ctl_new_procs":0' "$ev/plant.json" 2>/dev/null; then
   echo ">>> spawn_hider's run-time forks were blocked by the fork/spawn lock: OK"

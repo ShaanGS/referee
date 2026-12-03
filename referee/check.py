@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import tempfile
 import threading
+import textwrap
 import time
 import tomllib
 from pathlib import Path
@@ -940,47 +941,110 @@ def run_check(project: Path, duration: float | None = None, no_load: bool = Fals
     return finish(analyze(ev, spec))
 
 
+CHECK_NAMES = {"deadline": "Deadline", "p99 latency": "p99 latency", "control law": "Control law",
+               "no crash": "Still running", "prio ceiling": "Priority ceiling", "monitor": "Monitor",
+               "build": "Build", "run": "Run"}
+
+
+def _headline(measured: str) -> tuple[str, str]:
+    """Split Referee's measured text into the number that matters and the detail after it."""
+    m = re.sub(r"^never above the plant in (\d+) ticks", r"0 of \1 ticks", str(measured))
+    cuts = [k for k in (m.find(sep) for sep in (" (", "; ", ", ", " had ")) if k > 0]
+    if not cuts:
+        return m, ""
+    k = min(cuts)
+    return m[:k], re.sub(r"^\((.*?)\)", r"\1", m[k:].strip(" ;,"))
+
+
 def format_report(r: dict) -> str:
-    lines = [f"Referee verdict: {r['verdict']}   (run {r['run_id']}, {r.get('elapsed_s', '?')} s)"]
-    for c in r.get("checks", []):
-        mark = " ok " if c["pass"] else "FAIL"
-        lines.append(f"  [{mark}] {c['name']:<12} {c['measured']:<58} limit {c['limit']}")
+    """The human verdict. Same facts as verdict.json (the record) and the HTML report;
+    `referee check --json` prints the full result for scripts."""
+    from .term import badge, c, nice, tone
+    v = r["verdict"]
+    checks = r.get("checks", [])
+    judged = [k for k in checks if not k.get("referee_side")]
+    bad = [CHECK_NAMES.get(k["name"], k["name"]).lower() for k in judged if not k["pass"]]
+    stopped = next((k for k in checks if k["name"] in ("build", "run") and not k["pass"]), None)
+    if v == "PASS":
+        why = f"Passed all {len(judged)} checks " + ("under load." if r.get("with_load") else "on an idle target.")
+    elif v == "INCONCLUSIVE":
+        why = "Can't judge fairly: " + str(r.get("inconclusive_reason") or "the host paused the VM too often") + "."
+    elif stopped:
+        why = f"Nothing to judge: the {stopped['name']} step failed ({stopped['measured']})."
+    elif bad:
+        why = f"Failed {len(bad)} of {len(judged)} checks: " + (
+            bad[0] if len(bad) == 1 else ", ".join(bad[:-1]) + " and " + bad[-1]) + "."
+    else:
+        why = "Referee could not complete the run."
+    proj = Path(str(r.get("project") or "")).name
+    meta = " · ".join(x for x in (proj, f"run {r['run_id']}", f"{r.get('elapsed_s', '?')} s") if x)
+    lines = ["", f"  {badge(v)}  {c(why, 'b')}", f"  {' ' * (len(v) + 2)}  {c(meta, 'grey')}", ""]
+
+    for k in checks:
+        name = CHECK_NAMES.get(k["name"], k["name"])
+        head, detail = _headline(k["measured"])
+        head = {"controller alive at end": "alive", "controller died": "died"}.get(head, head)
+        mark = c("✓", "b", "green") if k["pass"] else c("×", "b", "red")
+        side = k.get("referee_side")
+        lim = "" if str(k["limit"]) == "alive" else "limit " + nice(k["limit"])
+        val = nice(head)
+        val = c(val, "b") if not k["pass"] else (c(val, "grey") if side else val)
+        pad = " " * max(1, 40 - len(nice(head)))
+        lines.append(f"    {mark} {c(f'{name:<17}', 'grey' if side else 'b' if not k['pass'] else '')} {val}{pad}{c(lim, 'grey')}")
+        if detail and not k["pass"]:
+            for part in textwrap.wrap(nice(detail), 74):
+                lines.append(" " * 24 + c(part, "red"))
+    lines.append("")
+
+    def row(label: str, text: str, warn: bool = False, extra: str = ""):
+        for n, part in enumerate(textwrap.wrap(text, 84, break_long_words=False, break_on_hyphens=False) or [""]):
+            lines.append("    " + c(f"{label if n == 0 else '':<10}", "grey") + (c(part, "yellow") if warn else part))
+        lines[-1] += extra
+
     s = r.get("stats") or {}
     if s:
         l = s["latency_us"]
-        lines.append(f"  latency us: p50 {l['p50']:.1f}  p99 {l['p99']:.1f}  p99.9 {l['p999']:.1f}  max {l['max']:.1f}"
-                     f"   tracking rms {s['tracking_rms']:.4f}")
-        how = (f"confirmed by prio-{(r.get('plant') or {}).get('monitor_priority')} monitor"
+        row("latency", nice(f"p50 {l['p50']:.1f} · p99 {l['p99']:.1f} · p99.9 {l['p999']:.1f} · max {l['max']:.1f}") + " µs",
+            extra=c(f"    tracking rms {s['tracking_rms']:.4f}", "grey"))
+        how = (f"confirmed by the priority-{(r.get('plant') or {}).get('monitor_priority')} monitor"
                if s.get("stall_attribution") == "monitor" else "heuristic, no monitor")
-        lines.append(f"  target stalls: {s['stalled_samples']} samples excluded ({s['stall_fraction'] * 100:.2f}% of run,"
-                     f" limit {s['max_stall_fraction'] * 100:.1f}%; {how}"
-                     + (f"; {s['held_by_other']} of them held up by non-controller work" if s.get("held_by_other") else "")
-                     + (f"; {s['late_excused']} late replies excused, each fully explained by a pause the monitor saw"
-                        if s.get("late_excused") else "")
-                     + ")")
+        row("stalls", f"{s['stalled_samples']} samples excluded ({s['stall_fraction'] * 100:.2f}% of run,"
+                      f" limit {s['max_stall_fraction'] * 100:.1f}%), {how}"
+                      + (f"; {s['held_by_other']} held up by non-controller work" if s.get("held_by_other") else "")
+                      + (f"; {s['late_excused']} late repl{'y' if s['late_excused'] == 1 else 'ies'} excused, each fully explained by a pause the monitor saw"
+                         if s.get("late_excused") else ""))
     ld = r.get("load") or {}
     if r.get("with_load") and ld:
-        lines.append(f"  load: {ld.get('threads')} threads @ prio {ld.get('priority')}, "
-                     f"duty {ld.get('duty_actual', 0):.2f} actual on {ld.get('cpus')} CPUs"
-                     + (", one pinned to each CPU" if ld.get("pinned") and ld.get("pinned") == ld.get("threads") else ""))
+        row("load", f"{ld.get('threads')} threads at priority {ld.get('priority')}, "
+                    f"duty {ld.get('duty_actual', 0):.2f} on {ld.get('cpus')} CPUs"
+                    + (", one pinned to each CPU" if ld.get("pinned") and ld.get("pinned") == ld.get("threads") else ""))
     elif not r.get("with_load"):
-        lines.append("  load: none")
+        row("load", "none")
     if r.get("keep_awake"):
-        lines.append("  keep-awake: priority-1 spinner on every CPU (stops idle vCPU halts on VMs)")
+        row("awake", "priority-1 spinner on every CPU (stops idle vCPU halts on VMs)")
     run = r.get("run") or {}
     if run.get("controller_user"):
-        lines.append(f"  isolation: controller ran as QNX user '{run['controller_user']}', probes as a different user"
-                     + ("; its fork/spawn locked for the run" if (r.get("plant") or {}).get("ctl_spawn_locked") else ""))
+        cpu = r.get("controller_cpu")
+        off = s.get("ctl_offcpu_ticks")
+        row("isolation", f"controller ran as '{run['controller_user']}'"
+                         + (f" on CPU {cpu} with the plant and monitor" if cpu is not None else "")
+                         + ("; fork/spawn locked" if (r.get("plant") or {}).get("ctl_spawn_locked") else "")
+                         + ("" if cpu is None or off is not None else " (pinning not measured)"))
+        if off:
+            row("", f"WARNING: a controller thread had last run on another CPU on {off} ticks"
+                    " (target stalls there are not excused)", warn=True)
     tg = r.get("target") or {}
     if tg:
-        lines.append("  target: hardened (qconn root launcher stopped, ssh keys only)" if tg.get("hardened")
-                     else f"  target: NOT hardened ({tg.get('reason') or tg}): no PASS possible")
-    if r.get("controller_cpu") is not None:
-        off = s.get("ctl_offcpu_ticks")
-        lines.append(f"  pinning: controller pinned to CPU {r['controller_cpu']} with the plant and monitor"
-                     + (f"; WARNING: a controller thread had last run on another CPU on {off} ticks"
-                        " (target stalls there are not excused)" if off else "")
-                     + ("" if off is not None else " (not measured)"))
-    lines.append(f"  spec: {r.get('spec_source')}")
-    lines.append(f"  evidence: {r.get('evidence')}" + ("  (signed)" if r.get("signed") else ""))
-    return "\n".join(lines)
+        if tg.get("hardened"):
+            row("target", "hardened: qconn root launcher stopped, ssh keys only")
+        else:
+            row("target", f"NOT hardened ({tg.get('reason') or tg}): no PASS possible", warn=True)
+    row("spec", str(r.get("spec_source")))
+    lines.append("")
+    ev = r.get("evidence")
+    if ev and r.get("signed"):
+        if (Path(str(ev)) / "report.html").exists():
+            row("report", f"{ev}/report.html")
+    row("evidence", f"{ev}", extra=c("  ✓ signed", "green") if r.get("signed") else "")
+    lines.append("")
+    return "\n".join(x.rstrip() for x in lines)

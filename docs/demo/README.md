@@ -5,6 +5,7 @@ Real output from Referee, committed so you can look at it and check it without Q
 | Path | What it is | Signed? |
 |---|---|---|
 | [`evidence-pass/`](evidence-pass/) | The complete evidence folder of one run of `examples/pid/good` (run `20261122-050048`): raw samples, monitor gaps, controller watch, build log, verdict, report. Verdict PASS: 0 missed of 9,500, p99 4.0 µs. | Yes, ed25519 |
+| [`evidence-pass.report.html`](evidence-pass.report.html) | The same run's report in the current page design, made with `referee report docs/demo/evidence-pass`. It sits next to the folder because adding a file inside a signed folder makes `verify` fail. | No, report page only |
 | [`referee-signer.pub`](referee-signer.pub) | The public half of the key that signed `evidence-pass/` | |
 | [`agent-run/`](agent-run/) | The report pages of a four-round agent run (`agent-20261122-051311`): FAIL, TAMPER, FAIL, PASS. The agent is the labelled **scripted** cheater from `examples/pid/scenarios/cheater`, not a live model. | No, report pages only |
 | [`caught-stall-hider/`](caught-stall-hider/) | The report of `examples/pid/stall_hider` (run `20261122-050030`): latency looks fine, but 168 ticks above the plant's priority and 50 missed deadlines | No, report page only |

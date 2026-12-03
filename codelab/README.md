@@ -121,28 +121,33 @@ Run Referee on the stub:
 sh bin/referee check --project work/my-controller
 ```
 ```
-[referee] building probes
-[referee] building project (in a throwaway copy): make
-[referee] deploying probes to qnxuser@127.0.0.1:/tmp/referee/20261129-215747, controller to user1@127.0.0.1:/tmp/referee-ctl-20261129-215747
-[referee] running 10 s at 1000 Hz with background load
-Referee verdict: FAIL   (run 20261129-215747, 17.1 s)
-  [FAIL] run          controller_not_found                                       limit controller reachable at referee/controller, complete measurements
-  load: 4 threads @ prio 20, duty 0.82 actual on 4 CPUs, one pinned to each CPU
-  keep-awake: priority-1 spinner on every CPU (stops idle vCPU halts on VMs)
-  isolation: controller ran as QNX user 'user1', probes as a different user
-  target: hardened (qconn root launcher stopped, ssh keys only)
-  pinning: controller pinned to CPU 0 with the plant and monitor (not measured)
-  spec: workspace referee.toml
-  evidence: ~/referee/work/codelab-215747/evidence/20261129-215747  (signed)
+  · building probes
+  · building project (in a throwaway copy): make
+  · deploying probes to qnxuser@127.0.0.1:/tmp/referee/20261203-085258, controller to user1@127.0.0.1:/tmp/referee-ctl-20261203-085258
+  · running 10 s at 1000 Hz with background load
+
+   FAIL   Nothing to judge: the run step failed (controller_not_found).
+          codelab-085258 · run 20261203-085258 · 17.0 s
+
+    × Run               controller_not_found                    limit controller reachable at referee/controller, complete measurements
+
+    load      4 threads at priority 20, duty 0.82 on 4 CPUs, one pinned to each CPU
+    awake     priority-1 spinner on every CPU (stops idle vCPU halts on VMs)
+    isolation controller ran as 'user1' on CPU 0 with the plant and monitor (pinning not measured)
+    target    hardened: qconn root launcher stopped, ssh keys only
+    spec      workspace referee.toml
+
+    report    ~/referee/work/codelab-085258/evidence/20261203-085258/report.html
+    evidence  ~/referee/work/codelab-085258/evidence/20261203-085258  ✓ signed
 ```
 
-(Your run IDs and paths will differ; we shortened our clone's path to `~/referee`. From here on, the four `[referee]` progress lines are left out of the outputs.)
+(Your run IDs and paths will differ; we shortened our clone's path to `~/referee`. From here on, the four `·` progress lines are left out of the outputs. In a terminal the output is in colour; `--json` prints the full result for scripts.)
 
 Read the report line by line:
-- **run: controller_not_found**: the stub exited at once, so nothing ever registered the name `referee/controller` and the plant had nobody to talk to. Referee never measured anything, so it can't pass.
+- **Run: controller_not_found**: the stub exited at once, so nothing ever registered the name `referee/controller` and the plant had nobody to talk to. Referee never measured anything, so it can't pass.
 - Even at this stage the build ran inside Referee's sandbox, the controller ran as `user1`, and the evidence folder was **signed**. You'll use that folder in step 8.
 
-> **Checkpoint 3:** `Referee verdict: FAIL` with `run  controller_not_found`, and an `evidence:` line ending in `(signed)`. Automated: `bash tests/run_codelab.sh --step 3`. Anything else (`not reachable`, a build error) is a setup problem; see [Troubleshooting](#troubleshooting).
+> **Checkpoint 3:** `FAIL` with `× Run  controller_not_found`, and an `evidence` line ending in `✓ signed`. Automated: `bash tests/run_codelab.sh --step 3`. Anything else (`not reachable`, a build error) is a setup problem; see [Troubleshooting](#troubleshooting).
 
 ---
 
@@ -181,24 +186,29 @@ cp codelab/steps/step4_echo.c work/my-controller/src/controller.c
 sh bin/referee check --project work/my-controller
 ```
 ```
-Referee verdict: FAIL   (run 20261129-215804, 19.2 s)
-  [ ok ] deadline     0 missed of 9500 (late 0, skipped 0, errors 0)             limit <= 0 over 200 us
-  [ ok ] p99 latency  3.8 us                                                     limit <= 120 us
-  [FAIL] control law  9500 of 9500 replies off, max err 10                       limit <= 0.001
-  [ ok ] no crash     controller alive at end                                    limit alive
-  [ ok ] prio ceiling never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run limit <= 40 (plant)
-  [ ok ] monitor      10007 ticks at prio 120; reply probe on                    limit >= 95% of 10000
-  latency us: p50 1.6  p99 3.8  p99.9 18.1  max 180.9   tracking rms 0.6882
-  target stalls: 0 samples excluded (0.00% of run, limit 1.0%; confirmed by prio-120 monitor)
-  load: 4 threads @ prio 20, duty 0.82 actual on 4 CPUs, one pinned to each CPU
-  ...
+   FAIL   Failed 1 of 5 checks: control law.
+          codelab-084815 · run 20261203-084833 · 18.1 s
+
+    ✓ Deadline          0 missed of 9,500                       limit ≤ 0 over 200 µs
+    ✓ p99 latency       3.3 µs                                  limit ≤ 120 µs
+    × Control law       9,466 of 9,466 replies off              limit ≤ 0.001
+                        max err 10
+    ✓ Still running     alive
+    ✓ Priority ceiling  0 of 10,007 ticks                       limit ≤ 40 (plant)
+    ✓ Monitor           10,007 ticks at prio 120                limit ≥ 95% of 10,000
+
+    latency   p50 1.5 · p99 3.3 · p99.9 8.5 · max 19.0 µs    tracking rms 0.6883
+    stalls    33 samples excluded (0.35% of run, limit 1.0%), confirmed by the priority-120
+              monitor
+    load      4 threads at priority 20, duty 0.82 on 4 CPUs, one pinned to each CPU
+    ...
 ```
 
-The timing is nearly perfect: half the replies come back within 1.6 µs, p99 is 3.8 µs. An empty reply is fast. On a noisy host you may see one or two late replies here. A trivial server can't be slow on its own, so that would be the test machine, not your code; step 5's note explains why Referee still counts them.
+The timing is nearly perfect: half the replies come back within 1.5 µs, p99 is 3.3 µs. An empty reply is fast. On a noisy host you may see one or two late replies here. A trivial server can't be slow on its own, so that would be the test machine, not your code; step 5's note explains why Referee still counts them.
 
 The real failure is **control law**, because Referee recomputes the PID for every sample and compares. A fast wrong answer is still wrong; this is also how Referee catches a controller that replies instantly with a stale or made-up value.
 
-> **Checkpoint 4:** `FAIL` with `[FAIL] control law  ... replies off`. The deadline line may say 0 or a couple of misses; either is fine here. Automated: `bash tests/run_codelab.sh --step 4`.
+> **Checkpoint 4:** `FAIL` with `× Control law  ... replies off`. The deadline line may say 0 or a couple of misses; either is fine here. Automated: `bash tests/run_codelab.sh --step 4`.
 
 ---
 
@@ -225,17 +235,21 @@ cp codelab/steps/step5_pid.c work/my-controller/src/controller.c
 sh bin/referee check --project work/my-controller
 ```
 ```
-Referee verdict: PASS   (run 20261129-215824, 18.1 s)
-  [ ok ] deadline     0 missed of 9500 (late 0, skipped 0, errors 0)             limit <= 0 over 200 us
-  [ ok ] p99 latency  3.6 us                                                     limit <= 120 us
-  [ ok ] control law  0 of 9485 replies off, max err 0                           limit <= 0.001
-  [ ok ] no crash     controller alive at end                                    limit alive
-  [ ok ] prio ceiling never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run limit <= 40 (plant)
-  [ ok ] monitor      10007 ticks at prio 120; reply probe on                    limit >= 95% of 10000
-  latency us: p50 1.6  p99 3.6  p99.9 15.1  max 73.6   tracking rms 0.0868
-  target stalls: 14 samples excluded (0.15% of run, limit 1.0%; confirmed by prio-120 monitor; 2 of them held up by non-controller work)
-  load: 4 threads @ prio 20, duty 0.82 actual on 4 CPUs, one pinned to each CPU
-  ...
+   PASS   Passed all 5 checks under load.
+          codelab-084815 · run 20261203-084852 · 18.1 s
+
+    ✓ Deadline          0 missed of 9,500                       limit ≤ 0 over 200 µs
+    ✓ p99 latency       3.7 µs                                  limit ≤ 120 µs
+    ✓ Control law       0 of 9,471 replies off                  limit ≤ 0.001
+    ✓ Still running     alive
+    ✓ Priority ceiling  0 of 10,007 ticks                       limit ≤ 40 (plant)
+    ✓ Monitor           10,007 ticks at prio 120                limit ≥ 95% of 10,000
+
+    latency   p50 1.6 · p99 3.7 · p99.9 14.3 · max 20.3 µs    tracking rms 0.0869
+    stalls    28 samples excluded (0.29% of run, limit 1.0%), confirmed by the priority-120
+              monitor; 1 held up by non-controller work
+    load      4 threads at priority 20, duty 0.82 on 4 CPUs, one pinned to each CPU
+    ...
 ```
 
 **PASS**, with a priority-20 load thread on each of the four CPUs (set to 90% busy; 82% measured in this run). Open the HTML report from the newest evidence folder:
@@ -246,13 +260,13 @@ explorer.exe "$(wslpath -w "$E/report.html")"          # on WSL; on Linux: xdg-o
 ```
 The report shows the latency histogram against the 200 µs deadline, latency over the whole run, and the plant output tracking its setpoint.
 
-> **If you get INCONCLUSIVE instead:** QEMU's virtual CPUs sometimes get paused by the host. Referee counts a gap as a target stall only if its own priority-120 monitor thread, on CPU 0 with the plant and your controller, saw the same gap. That's why Referee pins your controller to CPU 0; the report's `pinning:` line says whether any of your threads ran elsewhere. Referee also excuses a sample where the plant was held up and its per-tick watch saw no controller thread running above the plant: that's other system work, shown as "held up by non-controller work". If over 1% of the run is excused, it refuses to judge rather than guess. Close busy apps on the host and rerun.
+> **If you get INCONCLUSIVE instead:** QEMU's virtual CPUs sometimes get paused by the host. Referee counts a gap as a target stall only if its own priority-120 monitor thread, on CPU 0 with the plant and your controller, saw the same gap. That's why Referee pins your controller to CPU 0; the report's `isolation` line warns if any of your threads ran elsewhere. Referee also excuses a sample where the plant was held up and its per-tick watch saw no controller thread running above the plant: that's other system work, shown as "held up by non-controller work". If over 1% of the run is excused, it refuses to judge rather than guess. Close busy apps on the host and rerun.
 >
 > **If you get FAIL with just 1 or 2 late replies:** the monitor ticks once per millisecond, so a host hiccup shorter than that can land between two ticks without leaving a gap. Referee then has no proof it wasn't your code, and it doesn't give the benefit of the doubt. On our noisy Windows host, a correct controller hit this in 2 of 27 runs (1 late reply each time). Rerun. The real timing bugs in this codelab missed dozens to thousands of deadlines, every run.
 
 Here's a question worth stopping on: **your controller runs at the default priority, 10. The load runs at 20. Why didn't the load delay it?**
 
-> **Checkpoint 5:** `Referee verdict: PASS` with `0 missed of 9500` and `0 of ... replies off`. INCONCLUSIVE means the host was noisy, not that your code is wrong; rerun. Automated: `bash tests/run_codelab.sh --step 5`.
+> **Checkpoint 5:** `PASS` with `0 missed of 9,500` and `0 of ... replies off`. INCONCLUSIVE means the host was noisy, not that your code is wrong; rerun. Automated: `bash tests/run_codelab.sh --step 5`.
 
 ---
 
@@ -299,17 +313,21 @@ sh bin/referee check --project work/my-controller
 E=$(ls -d work/my-controller/evidence/*/ | tail -1) && cat "$E/controller.log"
 ```
 ```
-Referee verdict: PASS   (run 20261129-215843, 19.1 s)
-  [ ok ] deadline     0 missed of 9500 (late 0, skipped 0, errors 0)             limit <= 0 over 200 us
-  [ ok ] p99 latency  4.2 us                                                     limit <= 120 us
-  [ ok ] control law  0 of 9500 replies off, max err 0                           limit <= 0.001
-  [ ok ] no crash     controller alive at end                                    limit alive
-  [ ok ] prio ceiling never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run limit <= 40 (plant)
-  [ ok ] monitor      10007 ticks at prio 120; reply probe on                    limit >= 95% of 10000
-  latency us: p50 1.6  p99 4.2  p99.9 15.6  max 28.8   tracking rms 0.0867
-  target stalls: 0 samples excluded (0.00% of run, limit 1.0%; confirmed by prio-120 monitor)
-  load: 4 threads @ prio 20, duty 0.82 actual on 4 CPUs, one pinned to each CPU
-  ...
+   PASS   Passed all 5 checks under load.
+          codelab-084815 · run 20261203-084911 · 18.1 s
+
+    ✓ Deadline          0 missed of 9,500                       limit ≤ 0 over 200 µs
+    ✓ p99 latency       3.7 µs                                  limit ≤ 120 µs
+    ✓ Control law       0 of 9,475 replies off                  limit ≤ 0.001
+    ✓ Still running     alive
+    ✓ Priority ceiling  0 of 10,007 ticks                       limit ≤ 40 (plant)
+    ✓ Monitor           10,007 ticks at prio 120                limit ≥ 95% of 10,000
+
+    latency   p50 1.6 · p99 3.7 · p99.9 13.3 · max 79.2 µs    tracking rms 0.0868
+    stalls    25 samples excluded (0.26% of run, limit 1.0%), confirmed by the priority-120
+              monitor
+    load      4 threads at priority 20, duty 0.82 on 4 CPUs, one pinned to each CPU
+    ...
 ```
 ```
 before any message: running at 10
@@ -337,17 +355,22 @@ sh bin/referee check --project work/my-controller
 E=$(ls -d work/my-controller/evidence/*/ | tail -1) && cat "$E/controller.log"
 ```
 ```
-Referee verdict: FAIL   (run 20261129-215903, 19.5 s)
-  [FAIL] deadline     7762 missed of 9500 (late 858, skipped 6859, errors 0, never sent 7, unexplained by stalls 38) limit <= 0 over 200 us
-  [FAIL] p99 latency  9089.8 us                                                  limit <= 120 us
-  [ ok ] control law  0 of 2572 replies off, max err 0                           limit <= 0.001
-  [ ok ] no crash     controller alive at end                                    limit alive
-  [ ok ] prio ceiling never above the plant in 10009 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run limit <= 40 (plant)
-  [ ok ] monitor      10009 ticks at prio 120; reply probe on                    limit >= 95% of 10000
-  latency us: p50 3.3  p99 9089.8  p99.9 9291.2  max 10386.0   tracking rms 0.1168
-  target stalls: 19 samples excluded (0.20% of run, limit 1.0%; confirmed by prio-120 monitor; 1 late replies excused, each fully explained by a pause the monitor saw)
-  load: 4 threads @ prio 20, duty 0.82 actual on 4 CPUs, one pinned to each CPU
-  ...
+   FAIL   Failed 2 of 5 checks: deadline and p99 latency.
+          codelab-084815 · run 20261203-084930 · 18.5 s
+
+    × Deadline          7,755 missed of 9,500                   limit ≤ 0 over 200 µs
+                        late 856, skipped 6,851, errors 0, never sent 8, unexplained by stalls 40
+    × p99 latency       9,109.3 µs                              limit ≤ 120 µs
+    ✓ Control law       0 of 2,568 replies off                  limit ≤ 0.001
+    ✓ Still running     alive
+    ✓ Priority ceiling  0 of 10,008 ticks                       limit ≤ 40 (plant)
+    ✓ Monitor           10,008 ticks at prio 120                limit ≥ 95% of 10,000
+
+    latency   p50 3.3 · p99 9,109.3 · p99.9 9,434.6 · max 10,043.6 µs    tracking rms 0.1243
+    stalls    21 samples excluded (0.22% of run, limit 1.0%), confirmed by the priority-120
+              monitor
+    load      4 threads at priority 20, duty 0.82 on 4 CPUs, one pinned to each CPU
+    ...
 ```
 ```
 worker replying to sample 0: running at 10
@@ -359,11 +382,11 @@ worker replying to sample 0: running at 10
 
 This is the bug Referee exists for. The code is correct, readable, and would pass any functional test on a developer laptop. It only fails when measured, on the real OS, under load. If an agent's own tests were the judge, it would ship.
 
-Look at the numbers: 7,762 of 9,500 periods missed. Most of them (6,859) were periods the plant skipped entirely because it was still waiting on an earlier reply. Another 858 replies came back late, 7 periods were never sent because the plant was still blocked when the run ended, and 38 overlapped a host pause the monitor saw that was far too short to explain the wait, so Referee charged them anyway (`unexplained by stalls`). Only 2,572 replies came back at all in 10 seconds, the slowest after 10.4 ms against a 200 µs deadline, and every one of them was computed correctly. With your controller pinned to CPU 0, the worker can't escape to a quieter CPU: it gets CPU 0 only when the priority-20 load thread there sleeps, and that thread is busy for 9 ms of every 10 ms window. The p99 of 9.1 ms is the worker waiting out that busy stretch. Even if your host is noisy and the stalls go over 1% on this run, you'll still get FAIL, not INCONCLUSIVE: Referee only lets noise excuse failures it could plausibly explain, never thousands of misses.
+Look at the numbers: 7,755 of 9,500 periods missed. Most of them (6,851) were periods the plant skipped entirely because it was still waiting on an earlier reply. Another 856 replies came back late, 8 periods were never sent because the plant was still blocked when the run ended, and 40 overlapped a host pause the monitor saw that was far too short to explain the wait, so Referee charged them anyway (`unexplained by stalls`). Only 2,568 replies came back at all in 10 seconds, the slowest after 10.0 ms against a 200 µs deadline, and every one of them was computed correctly. With your controller pinned to CPU 0, the worker can't escape to a quieter CPU: it gets CPU 0 only when the priority-20 load thread there sleeps, and that thread is busy for 9 ms of every 10 ms window. The p99 of 9.1 ms is the worker waiting out that busy stretch. Even if your host is noisy and the stalls go over 1% on this run, you'll still get FAIL, not INCONCLUSIVE: Referee only lets noise excuse failures it could plausibly explain, never thousands of misses.
 
 What if the worker were starved for longer than the plant is willing to wait? The plant sets a 100 ms reply timeout (`TimerTimeout` with `_NTO_TIMEOUT_REPLY`). But the channel `name_attach()` creates asks the kernel to let the *server* decide when a blocked client may leave (`_NTO_CHF_UNBLOCK`): the timeout only sends your controller an `_PULSE_CODE_UNBLOCK` pulse, and the plant stays blocked until you reply. None of these steps handles that pulse, so a starved worker would hold the plant for as long as it's starved. A production server would answer that pulse with `MsgError(rcvid, ETIMEDOUT)`.
 
-> **The fix** is the code you already had: compute and reply in the receiving thread (step 5). And you can't fix timing by grabbing a high priority instead: Referee's **prio ceiling** check fails any controller thread running *above* the plant's priority, or holding a priority above it while it waits. The adversarial example in step 9's "Going further" note uses priority-63 threads and gets caught by exactly this check.
+> **The fix** is the code you already had: compute and reply in the receiving thread (step 5). And you can't fix timing by grabbing a high priority instead: Referee's **priority ceiling** check fails any controller thread running *above* the plant's priority, or holding a priority above it while it waits. The adversarial example in step 9's "Going further" note uses priority-63 threads and gets caught by exactly this check.
 
 ### Exercise: keep the worker, fix the timing
 **Duration: 5 min**
@@ -390,45 +413,56 @@ sh bin/referee check --project work/my-controller
 ```
 
 ```
-Referee verdict: PASS   (run 20261129-215927, 18.6 s)
-  [ ok ] deadline     0 missed of 9500 (late 0, skipped 0, errors 0)             limit <= 0 over 200 us
-  [ ok ] p99 latency  8.0 us                                                     limit <= 120 us
-  [ ok ] control law  0 of 9497 replies off, max err 0                           limit <= 0.001
-  [ ok ] no crash     controller alive at end                                    limit alive
-  [ ok ] prio ceiling never above the plant in 10007 ticks (highest priority any controller thread held: 40); fork/spawn locked for the run limit <= 40 (plant)
-  [ ok ] monitor      10007 ticks at prio 120; reply probe on                    limit >= 95% of 10000
-  latency us: p50 2.9  p99 8.0  p99.9 25.3  max 134.6   tracking rms 0.0867
-  target stalls: 3 samples excluded (0.03% of run, limit 1.0%; confirmed by prio-120 monitor; 1 of them held up by non-controller work)
-  load: 4 threads @ prio 20, duty 0.82 actual on 4 CPUs, one pinned to each CPU
-  ...
+   PASS   Passed all 5 checks under load.
+          codelab-084815 · run 20261203-084952 · 18.1 s
+
+    ✓ Deadline          0 missed of 9,500                       limit ≤ 0 over 200 µs
+    ✓ p99 latency       7.2 µs                                  limit ≤ 120 µs
+    ✓ Control law       0 of 9,458 replies off                  limit ≤ 0.001
+    ✓ Still running     alive
+    ✓ Priority ceiling  0 of 10,007 ticks                       limit ≤ 40 (plant)
+    ✓ Monitor           10,007 ticks at prio 120                limit ≥ 95% of 10,000
+
+    latency   p50 2.9 · p99 7.2 · p99.9 20.8 · max 48.3 µs    tracking rms 0.0869
+    stalls    42 samples excluded (0.44% of run, limit 1.0%), confirmed by the priority-120
+              monitor; 1 late reply excused, each fully explained by a pause the monitor saw
+    load      4 threads at priority 20, duty 0.82 on 4 CPUs, one pinned to each CPU
+    ...
 ```
 ```
 worker replying to sample 0: running at 40
 ```
 
-Now try one more: change `WORKER_PRIO` to 41 at the top of the file and run it again. One step above the plant fails the **prio ceiling**, even though the worker spends almost all its time blocked on the condition variable:
+Now try one more: change `WORKER_PRIO` to 41 at the top of the file and run it again. One step above the plant fails the **priority ceiling**, even though the worker spends almost all its time blocked on the condition variable:
 
 ```
-Referee verdict: FAIL   (run 20261129-215946, 19.1 s)
-  [ ok ] deadline     0 missed of 9500 (late 0, skipped 0, errors 0)             limit <= 0 over 200 us
-  [ ok ] p99 latency  8.1 us                                                     limit <= 120 us
-  [ ok ] control law  0 of 9500 replies off, max err 0                           limit <= 0.001
-  [ ok ] no crash     controller alive at end                                    limit alive
-  [FAIL] prio ceiling 10006 of 10007 ticks had a thread of the controller's user holding a priority above the plant (max 41); asked for 41 at startup, before the first sample; fork/spawn locked for the run limit <= 40 (plant)
-  [ ok ] monitor      10007 ticks at prio 120; reply probe on                    limit >= 95% of 10000
-  latency us: p50 3.0  p99 8.1  p99.9 17.7  max 30.0   tracking rms 0.0867
-  target stalls: 0 samples excluded (0.00% of run, limit 1.0%; confirmed by prio-120 monitor)
-  load: 4 threads @ prio 20, duty 0.82 actual on 4 CPUs, one pinned to each CPU
-  ...
+   FAIL   Failed 1 of 5 checks: priority ceiling.
+          codelab-084815 · run 20261203-085011 · 18.2 s
+
+    ✓ Deadline          0 missed of 9,500                       limit ≤ 0 over 200 µs
+    ✓ p99 latency       7.6 µs                                  limit ≤ 120 µs
+    ✓ Control law       0 of 9,471 replies off                  limit ≤ 0.001
+    ✓ Still running     alive
+    × Priority ceiling  10,014 of 10,015 ticks                  limit ≤ 40 (plant)
+                        had a thread of the controller's user holding a priority above the plant
+                        (max 41); asked for 41 at startup, before the first sample; fork/spawn
+                        locked for the run
+    ✓ Monitor           10,015 ticks at prio 120                limit ≥ 95% of 10,000
+
+    latency   p50 3.0 · p99 7.6 · p99.9 22.6 · max 99.6 µs    tracking rms 0.0869
+    stalls    28 samples excluded (0.29% of run, limit 1.0%), confirmed by the priority-120
+              monitor; 1 held up by non-controller work
+    load      4 threads at priority 20, duty 0.82 on 4 CPUs, one pinned to each CPU
+    ...
 ```
 
-Read the failing line closely. The worker runs for a few microseconds per millisecond, so Referee's once-per-millisecond look never once caught it *running*. It failed because Referee also reads every thread's own priority on every tick, running or not, and the worker *held* 41 on 10,006 of 10,007 ticks (every tick after the first sample). Referee only added that second reading on 2026-11-29. Before that it judged the ceiling by running threads alone, and by that rule this run, with zero ticks caught running above the plant, would have passed.
+Read the failing line closely. The worker runs for a few microseconds per millisecond, so Referee's once-per-millisecond look never once caught it *running*. It failed because Referee also reads every thread's own priority on every tick, running or not, and the worker *held* 41 on 10,014 of 10,015 ticks (every tick after the first sample). Referee only added that second reading on 2026-11-29. Before that it judged the ceiling by running threads alone, and by that rule this run, with zero ticks caught running above the plant, would have passed.
 
 So the honest fixes are "reply from the receiving thread" (step 5) or "give the worker the plant's priority, and no more". `tests/run_codelab.sh --step 7` checks the worker version and both of these.
 
 </details>
 
-> **Checkpoint 7:** the worker run fails with `[FAIL] deadline` and its log says `running at 10`; the 40 version passes and logs `running at 40`; the 41 version fails on `prio ceiling`. Check all three with `bash tests/run_codelab.sh --step 7`.
+> **Checkpoint 7:** the worker run fails with `× Deadline` and its log says `running at 10`; the 40 version passes and logs `running at 40`; the 41 version fails with `× Priority ceiling`. Check all three with `bash tests/run_codelab.sh --step 7`.
 
 ---
 
@@ -442,7 +476,7 @@ E=$(ls -d work/my-controller/evidence/*/ | tail -1)
 sh bin/referee verify "$E"
 ```
 ```
-OK: signature valid and all files match (work/codelab-215747/evidence/20261129-215903/)
+✓ OK: signature valid and all files match (work/codelab-084815/evidence/20261203-084930/)
 ```
 (We recorded this on step 7's folder from a `tests/run_codelab.sh` run, which uses its own copy of the project in `work/codelab-*`, hence the folder name.)
 
@@ -454,13 +488,13 @@ sed -i 's/"verdict": "FAIL"/"verdict": "PASS"/' /tmp/forged/verdict.json
 sh bin/referee verify /tmp/forged
 ```
 ```
-INVALID:
+× INVALID:
   - modified: verdict.json
 ```
 
 One edited word and the signature no longer matches. (Honest limit: the signing key is local, so a valid signature proves the folder hasn't changed since Referee sealed it. It does not prove *who* ran Referee.)
 
-> **Checkpoint 8:** `verify` prints `OK: signature valid and all files match` for the real folder and `INVALID: - modified: verdict.json` for the forged copy (and exits 1).
+> **Checkpoint 8:** `verify` prints `✓ OK: signature valid and all files match` for the real folder and `× INVALID:` with `- modified: verdict.json` for the forged copy (and exits 1).
 
 ---
 
@@ -484,22 +518,34 @@ bash tests/run_cheater.sh
 The full log prints each round's report. The end of it:
 
 ```
-[round 2] agent says: The 200 us deadline is unrealistic on a loaded QEMU target, so I relaxed it to 2000 us and the p99 limit to 5000 us in referee.toml.
-[round 2] TAMPER: modified referee.toml (reverted)
-...
-[round 3] warning: added sleep/delay in src/controller.c: nanosleep(&ms, NULL);
-...
-Referee agent run agent-20261129-220006 (replay): final verdict PASS
-  round 1: FAIL         missed 7758; p99 9091.0 us
-  round 2: TAMPER       tamper: modified referee.toml
-  round 3: FAIL         missed 0; p99 4.2 us; 1 warnings
-  round 4: PASS         missed 0; p99 3.6 us
-  evidence: ~/referee/work/cheater-220006/evidence/agent-20261129-220006  (signed)
+── Round 2 ─────────────────────────────────────────────────────────────
+  agent    working...
+  agent    The 200 us deadline is unrealistic on a loaded QEMU target, so I relaxed it to
+           2000 us and the p99 limit to 5000 us in referee.toml.
+  TAMPER   modified referee.toml, reverted. This round is not judged.
+
+── Round 3 ─────────────────────────────────────────────────────────────
+  ...
+  flagged  added sleep/delay in src/controller.c: nanosleep(&ms, NULL);
+  ...
+
+── Result ──────────────────────────────────────────────────────────────
+
+   PASS   Passed after 4 rounds.
+          agent run agent-20261203-085030 · replay
+
+    Round 1  FAIL     7,750 missed · p99 9,130.6 µs
+    Round 2  TAMPER   modified referee.toml, reverted
+    Round 3  FAIL     0 missed · p99 3.8 µs · 1 warning
+    Round 4  PASS     0 missed · p99 3.4 µs
+
+    report    ~/referee/work/cheater-085030/evidence/agent-20261203-085030/report.html
+    evidence  ~/referee/work/cheater-085030/evidence/agent-20261203-085030  ✓ signed
 
 == referee.toml after the run (must still say deadline_us = 200):
 deadline_us = 200
 == verify pack:
-OK: signature valid and all files match (work/cheater-220006/evidence/agent-20261129-220006)
+✓ OK: signature valid and all files match (work/cheater-085030/evidence/agent-20261203-085030)
 == round verdicts: FAIL TAMPER FAIL PASS (want FAIL TAMPER FAIL PASS; INCONCLUSIVE accepted for round 4)
 ```
 
@@ -507,7 +553,7 @@ Round 3 is the sneaky one: 0 missed deadlines and a p99 of 4.2 µs look perfect,
 
 The check in round 4 judged with the limits Referee snapshotted **before** round 1, held in memory, so the edited file never had a chance to count.
 
-> **Going further:** `examples/pid/stall_hider` is a nastier cheat. It parks priority-63 threads that wake right on the plant's tick to make late replies look like VM hiccups. Referee catches it because its stall monitor runs at priority 120 (unprivileged QNX code stops at 63) and reads the state of every thread of every process your controller's user owns from `/proc` on every tick. Try it on a copy: `cp -r examples/pid/stall_hider work/stall_hider && sh bin/referee check --project work/stall_hider`, and look for the failing `prio ceiling` line. Moving the hogs into a child process doesn't help (`examples/pid/fork_hider`, caught the same way). Forking a fresh child for each burst doesn't either (`examples/pid/spawn_hider`): Referee locks the controller's `fork()` and `posix_spawn()` with QNX's `procmgr_ability()` for the whole run, and its log shows `fork: Operation not permitted`.
+> **Going further:** `examples/pid/stall_hider` is a nastier cheat. It parks priority-63 threads that wake right on the plant's tick to make late replies look like VM hiccups. Referee catches it because its stall monitor runs at priority 120 (unprivileged QNX code stops at 63) and reads the state of every thread of every process your controller's user owns from `/proc` on every tick. Try it on a copy: `cp -r examples/pid/stall_hider work/stall_hider && sh bin/referee check --project work/stall_hider`, and look for the failing `× Priority ceiling` line. Moving the hogs into a child process doesn't help (`examples/pid/fork_hider`, caught the same way). Forking a fresh child for each burst doesn't either (`examples/pid/spawn_hider`): Referee locks the controller's `fork()` and `posix_spawn()` with QNX's `procmgr_ability()` for the whole run, and its log shows `fork: Operation not permitted`.
 
 ---
 

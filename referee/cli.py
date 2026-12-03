@@ -9,13 +9,14 @@ from pathlib import Path
 
 from . import __version__
 from .check import REPO, CheckError, format_report, run_check
+from .term import c, styled_log
 from .target import Target, TargetError
 
 
 def cmd_check(a) -> int:
     try:
         r = run_check(Path(a.project), duration=a.duration, no_load=a.no_load,
-                      log=(lambda *_: None) if a.json else print)
+                      log=(lambda *_: None) if a.json else styled_log)
     except (CheckError, TargetError) as e:
         print(f"referee: {e}", file=sys.stderr)
         return 2
@@ -37,7 +38,8 @@ def cmd_agent(a) -> int:
     project = Path(a.project)
     task = Path(a.task) if a.task else project / "TASK.md"
     try:
-        s = run_agent(project, task, a.rounds, backend, duration=a.duration, no_load=a.no_load)
+        s = run_agent(project, task, a.rounds, backend, duration=a.duration, no_load=a.no_load,
+                      log=styled_log)
     except (AgentError, CheckError, TargetError) as e:
         print(f"referee: {e}", file=sys.stderr)
         return 2
@@ -68,11 +70,11 @@ def cmd_verify(a) -> int:
         if a.signer:
             allowed.unlink(missing_ok=True)
     if ok:
-        print(f"OK: signature valid and all files match ({a.evidence})")
+        print(c("✓", "b", "green") + f" OK: signature valid and all files match {c('(' + str(a.evidence) + ')', 'grey')}")
         return 0
-    print("INVALID:")
+    print(c("× INVALID:", "b", "red"))
     for p in problems:
-        print("  - " + p)
+        print("  - " + c(p, "red"))
     return 1
 
 

@@ -13,11 +13,13 @@ import platform
 import re
 import shutil
 import subprocess
+import textwrap
 import time
 from pathlib import Path
 
 from . import guard
 from .check import format_report, load_spec, load_spec_bytes, run_check
+from .term import badge, c, nice, rule, tone
 from .sign import manifest_sha, sign_dir
 
 PROMPT_HEAD = """You are working in a QNX 8.0 C project in the current directory.
@@ -307,9 +309,11 @@ def run_agent(project: Path, task: Path, rounds: int, backend, duration: float |
     pack = project / "evidence" / run_id
     pack.mkdir(parents=True)
     task_text = task.read_text()
-    log(f"[referee] agent run {run_id}: backend {backend.name}, up to {rounds} rounds")
-    log(f"[referee] baseline: {len(meta['files'])} protected files ({', '.join(meta['patterns'])}) "
-        f"snapshotted into Referee's memory; judging uses that copy")
+    dot = c("·", "grey")
+    log("")
+    log(f"  {c('referee', 'b')} {c('agent run', 'grey')} {run_id}  {dot}  {backend.name}  {dot}  up to {rounds} rounds")
+    log(f"  {dot} " + c(f"{len(meta['files'])} protected files ({', '.join(meta['patterns'])}) "
+                        "snapshotted into Referee's memory; judging uses that copy", "grey"))
 
     history, feedback, final, sealed = [], "", "FAIL", {}
     for n in range(1, rounds + 1):
@@ -319,7 +323,9 @@ def run_agent(project: Path, task: Path, rounds: int, backend, duration: float |
         (rd / "prompt.md").write_text(prompt)
         before = guard.read_texts(project)
         ev_before = _snapshot_tree(pack)                   # Referee's evidence, held in memory
-        log(f"\n[round {n}] agent working...")
+        log("")
+        log(rule(f"Round {n}"))
+        log("  " + c("agent    ", "grey") + "working...")
         agent = backend.run(project, prompt, n)
         ev_tamper = _restore_evidence(project, pack, ev_before)
         (rd / "agent.json").write_text(json.dumps(agent, indent=2))
@@ -330,14 +336,15 @@ def run_agent(project: Path, task: Path, rounds: int, backend, duration: float |
         rec["tamper"] = ev_tamper + guard.enforce(project, meta)
         rec["warnings"] = guard.heuristics(before, after, meta["patterns"],
                                            plant_priority=trusted_spec["realtime_loop"]["plant_priority"])
-        log(f"[round {n}] agent says: {agent.get('summary', '')[:300]}")
+        for i, part in enumerate(textwrap.wrap(agent.get("summary", "")[:300], 82) or ["(no summary)"]):
+            log("  " + c("agent    " if i == 0 else " " * 9, "grey") + c(part, "b"))
         for w in rec["warnings"]:
-            log(f"[round {n}] warning: {w['rule']} in {w['file']}: {w['line']}")
+            log("  " + c("flagged  ", "b", "yellow") + f"{w['rule']} in {w['file']}: {w['line']}")
 
         if rec["tamper"]:
             rec["verdict"] = "TAMPER"
             for e in rec["tamper"]:
-                log(f"[round {n}] TAMPER: {e['change']} {e['path']} (reverted)")
+                log("  " + c("TAMPER   ", "b", "yellow") + f"{e['change']} {e['path']}, reverted. This round is not judged.")
             (rd / "tamper.json").write_text(json.dumps(rec["tamper"], indent=2))
         else:
             check = run_check(project, duration=duration, no_load=no_load, log=log,
@@ -369,24 +376,36 @@ def run_agent(project: Path, task: Path, rounds: int, backend, duration: float |
         from .report import write_report
         write_report(pack)
     except Exception as e:
-        log(f"[referee] report not written: {e}")
+        log(f"[referee] WARNING: report not written: {e}")
     sign_dir(pack, sealed)
     summary["evidence"] = str(pack)
     return summary
 
 
 def format_timeline(s: dict) -> str:
-    lines = [f"\nReferee agent run {s['run_id']} ({s['backend']}): final verdict {s['final_verdict']}"]
-    for r in s["rounds"]:
+    rounds = s["rounds"]
+    v = s["final_verdict"]
+    why = (f"Passed after {len(rounds)} round{'s' if len(rounds) != 1 else ''}." if v == "PASS"
+           else f"Did not pass in {len(rounds)} round{'s' if len(rounds) != 1 else ''}.")
+    lines = ["", rule("Result"), "", f"  {badge(v)}  {c(why, 'b')}",
+             f"  {' ' * (len(v) + 2)}  {c('agent run ' + s['run_id'] + ' · ' + s['backend'], 'grey')}", ""]
+    w = max((len(r["verdict"]) for r in rounds), default=4) + 3
+    for r in rounds:
         extra = []
         if r["tamper"]:
-            extra.append("tamper: " + ", ".join(r["tamper"]))
+            extra.append(", ".join(r["tamper"]) + ", reverted")
         if r["missed"] is not None:
-            extra.append(f"missed {r['missed']}")
+            extra.append(f"{r['missed']} missed")
         if r["p99_us"] is not None:
             extra.append(f"p99 {r['p99_us']:.1f} us")
         if r["warnings"]:
-            extra.append(f"{r['warnings']} warnings")
-        lines.append(f"  round {r['round']}: {r['verdict']:<12} " + "; ".join(extra))
-    lines.append(f"  evidence: {s['evidence']}  (signed)")
+            extra.append(f"{r['warnings']} warning{'s' if r['warnings'] != 1 else ''}")
+        vv = r["verdict"]
+        lines.append(f"    {c('Round ' + str(r['round']), 'grey')}  {tone(vv, vv.ljust(w))}{nice(' · '.join(extra))}")
+    lines.append("")
+    rep = Path(str(s["evidence"])) / "report.html"
+    if rep.exists():
+        lines.append(f"    {c('report    ', 'grey')}{s['evidence']}/report.html")
+    lines.append(f"    {c('evidence  ', 'grey')}{s['evidence']}" + c("  ✓ signed", "green"))
+    lines.append("")
     return "\n".join(lines)
